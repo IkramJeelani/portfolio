@@ -22,13 +22,16 @@ const PROFILE = {
 };
 
 /* ---------- 1b. RESUME / CV ----------
-   Adds a button next to "Email me" and a row in Contact.
-   To update it, replace assets/Resume.pdf with the new file.
+   Adds a button next to "Email me" and a row in Contact. Both open a pop-up
+   showing `preview`, with an "Open PDF" button for `url`.
+   To update it, replace assets/Resume.pdf; the pre-commit hook then redraws
+   the preview picture (or run scripts/generate-cert-previews.py).
    `show`: true -> shown. false -> hidden everywhere. */
 const RESUME = {
   show: true,
-  label: "Résumé", // text shown next to the icon
+  label: "Résumé", // pop-up title
   url: "assets/Resume.pdf",
+  preview: "assets/Resume-preview.jpg",
 };
 
 /* ============================================================================

@@ -16,7 +16,7 @@ deployed straight to GitHub Pages.
 | `index.html`, `project.html` | Page shells: home, and one reusable project page (`?id=` selects the project) |
 | `site.js` | Builds both pages from `data.js`: header, sections, project write-ups, certificate viewer, light/dark switch |
 | `styles.css` | All styling: colours for both themes at the top, responsive layout |
-| `assets/Resume.pdf` | The résumé behind the Résumé links. Replace the file to update it |
+| `assets/Resume.pdf` | The résumé shown in the Résumé pop-up. Replace the file to update it; the pre-commit hook redraws `assets/Resume-preview.jpg` |
 | `assets/og-image.png` | Picture shown when the site is shared |
 | `scripts/` | Pre-commit helpers (via `.githooks/`): project share pages and certificate previews |
 

@@ -1,7 +1,7 @@
 #!/bin/sh
 # Before every commit: regenerates the per-project share/*.html pages
 # (link previews don't run JS) and renders a preview JPG for any new or
-# changed certification PDF. See the two scripts for details.
+# changed certification PDF or the résumé. See the two scripts for details.
 #
 # Activated once via: git config core.hooksPath .githooks
 
@@ -12,4 +12,4 @@ python "$ROOT/scripts/generate-cert-previews.py" || exit 1
 # Re-stage in case any script changed/added files, so the fix lands in
 # the commit that's about to happen instead of showing up as an unstaged
 # change right after.
-git add share/ data.js assets/Certifications/previews/
+git add share/ data.js assets/Certifications/previews/ assets/Resume-preview.jpg

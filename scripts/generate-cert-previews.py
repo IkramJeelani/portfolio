@@ -3,6 +3,8 @@
 Renders assets/Certifications/previews/<name>.jpg from each PDF in
 assets/Certifications/<name>.pdf — the first page, rasterized, long edge
 capped at 1200px (matching the existing hand-made previews' resolution).
+Also renders assets/Resume-preview.jpg from assets/Resume.pdf, larger so
+its text stays readable in the pop-up.
 
 Drop a new credential PDF into assets/Certifications/ and this generates
 its matching preview automatically; you still need to add its entry (name,
@@ -25,6 +27,9 @@ ROOT = Path(__file__).resolve().parent.parent
 CERT_DIR = ROOT / "assets" / "Certifications"
 PREVIEW_DIR = CERT_DIR / "previews"
 LONG_EDGE = 1200
+RESUME_PDF = ROOT / "assets" / "Resume.pdf"
+RESUME_PREVIEW = ROOT / "assets" / "Resume-preview.jpg"
+RESUME_LONG_EDGE = 2400
 
 try:
     import pymupdf
@@ -32,11 +37,11 @@ except ImportError:
     sys.exit("generate-cert-previews: PyMuPDF is required (`pip install pymupdf`)")
 
 
-def render_preview(pdf_path, out_path):
+def render_preview(pdf_path, out_path, long_edge=LONG_EDGE):
     doc = pymupdf.open(pdf_path)
     page = doc[0]
     rect = page.rect
-    scale = LONG_EDGE / max(rect.width, rect.height)
+    scale = long_edge / max(rect.width, rect.height)
     pix = page.get_pixmap(matrix=pymupdf.Matrix(scale, scale))
     pix.save(out_path)
     doc.close()
@@ -46,6 +51,13 @@ def main():
     if not CERT_DIR.exists():
         sys.exit(f"generate-cert-previews: {CERT_DIR} not found")
     PREVIEW_DIR.mkdir(exist_ok=True)
+
+    if RESUME_PDF.exists() and not (
+        RESUME_PREVIEW.exists()
+        and RESUME_PREVIEW.stat().st_mtime >= RESUME_PDF.stat().st_mtime
+    ):
+        render_preview(RESUME_PDF, RESUME_PREVIEW, RESUME_LONG_EDGE)
+        print(f"generate-cert-previews: wrote {RESUME_PREVIEW.relative_to(ROOT)}")
 
     written = []
     for pdf_path in sorted(CERT_DIR.glob("*.pdf")):
