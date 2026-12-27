@@ -52,7 +52,8 @@ window.PROJECT_DATA["dc-motor-speed-controller-using-8051-mcu"] = {
   speed from its tachometer output and adjusts a PWM signal driving a MOSFET so the fan
   converges toward the selected desired speed. The measured RPM is displayed on a multiplexed 3-digit seven-segment display
   with 10 RPM resolution. Built as a
-  3-person team project for my Digital Logic &amp; Microcontroller (MSE 352) course.</p>
+  3-person team project for my Digital Logic &amp; Microcontroller (MSE 352) course. I worked
+  on a bit of everything and did most of the calculations.</p>
   <p><strong>Note:</strong> The course permitted unrestricted use of generative AI for writing the C code. However, each team member was individually questioned on the code and the project's functionality as part of the assessment, requiring a thorough understanding of the implementation.</p>
 
   <h2>2. How it works</h2>
