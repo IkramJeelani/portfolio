@@ -156,12 +156,3 @@ main>section{display:flex;flex-direction:column;justify-content:center;min-heigh
 /* résumé pop-up: full width so it can be read, scrolls inside */
 dialog.page{width:min(900px,calc(100vw - 32px))}
 dialog.page header+img{width:100%;max-height:none}
-
-/* intro buttons: one blend across the row, red at both ends and dark at the
-   middle of Résumé. Each button draws its own part, so it lines up at any width.
-   The dark middle is the same in both themes, so white text always reads. */
-.lead .acts{--end:var(--btn);--mid:#1a1c1f;--part:color-mix(in srgb,var(--end) 33%,var(--mid))}
-.lead .acts .btn{color:#fff;border:1px solid #ffffff2e;background:var(--mid) linear-gradient(90deg,var(--part),var(--mid),var(--part)) border-box}
-.lead .acts .btn:first-child{background-image:linear-gradient(90deg,var(--end),var(--part))}
-.lead .acts .btn:last-child{background-image:linear-gradient(90deg,var(--part),var(--end))}
-.lead .acts .btn:hover{border-color:#fff}
