@@ -18,7 +18,8 @@ const PROFILE = {
   location: "Dubai, UAE", // shown as the first row of Contact Information
   bio: "",
   // Shown next to your name. Put the file in assets/, e.g. "assets/me.jpg".
-  photo: "assets/my_image.jpeg",
+  photo: "assets/web/my_image.webp", // light copies of assets/my_image.jpeg, made by scripts/generate-web-images.py
+  photoSmall: "assets/web/my_image-small.webp", // for phones; optional
 };
 
 /* ---------- 1b. RESUME / CV ----------

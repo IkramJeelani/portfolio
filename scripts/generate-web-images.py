@@ -8,6 +8,7 @@ originals are never changed.
   assets/Projects/<project>/display.jpg       -> web/display.webp (page)
                                                  web/card.webp    (home card)
   assets/Certifications/previews/<name>.jpg   -> previews/thumbs/<name>.webp
+  assets/my_image.jpeg                        -> assets/web/my_image.webp and my_image-small.webp (phones)
 
 Optional: a new project works with its original pictures. To use the light
 copies, run `python scripts/generate-web-images.py` (needs `pip install
@@ -64,6 +65,11 @@ def fresh(src, out):
 
 
 def main():
+    photo = ROOT / "assets" / "my_image.jpeg"
+    for name, width in (("my_image", 687), ("my_image-small", 360)):
+        out = ROOT / "assets" / "web" / f"{name}.webp"
+        if photo.exists() and not fresh(photo, out):
+            save(load(photo), out, width)
     for src in sorted(PROJECTS.rglob("*")):
         if src.suffix.lower() not in (".png", ".jpg", ".jpeg") or src.parent.name == "web":
             continue

@@ -38,17 +38,19 @@
 
   function home() {
     document.title = `${PROFILE.name} - Portfolio`;
-    return `${bar("")}<main id="main"><div class="top" id="top"><div class="ph"><img src="${PROFILE.photo}" alt="${PROFILE.name}" width="687" height="900"></div><div class="lead"><h1>${PROFILE.name}</h1><p class="role">${PROFILE.role}</p><p class="goal">${GOAL}${window.AVAILABILITY ? ` ${AVAILABILITY}` : ""}</p><p>${ABOUT}</p>${acts}<a class="cue" href="#${SECTIONS[0]}">${LABEL[SECTIONS[0]]}${down}</a></div></div>${SECTIONS.map((k) => `<section id="${k}"><h2>${LABEL[k]}</h2>${SECTION[k]()}</section>`).join("")}${foot}</main>${dialog}`;
+    return `${bar("")}<main id="main"><div class="top" id="top"><div class="ph"><img src="${PROFILE.photo}"${PROFILE.photoSmall ? ` srcset="${PROFILE.photoSmall} 360w, ${PROFILE.photo} 687w" sizes="(max-width: 699px) 120px, 420px"` : ""} alt="${PROFILE.name}" width="687" height="900" fetchpriority="high"></div><div class="lead"><h1>${PROFILE.name}</h1><p class="role">${PROFILE.role}</p><p class="goal">${GOAL}${window.AVAILABILITY ? ` ${AVAILABILITY}` : ""}</p><p>${ABOUT}</p>${acts}<a class="cue" href="#${SECTIONS[0]}">${LABEL[SECTIONS[0]]}${down}</a></div></div>${SECTIONS.map((k) => `<section id="${k}"><h2>${LABEL[k]}</h2>${SECTION[k]()}</section>`).join("")}${foot}</main>${dialog}`;
   }
 
-  function lost(what, all) {
-    document.title = `${what} not found - ${PROFILE.name}`;
-    return `${bar("index.html")}<main id="main" class="lost"><h1 class="title">${what} not found</h1><p class="q">It may have been renamed or removed.</p><div class="acts"><a class="btn" href="index.html">Back to home</a><a class="btn alt" href="index.html#projects">${all}</a></div></main>`;
+  // Missing page, unknown project, or (retry) a project whose file didn't download.
+  function lost(what, retry) {
+    const title = retry ? `${what} didn't load` : `${what} not found`;
+    document.title = `${title} - ${PROFILE.name}`;
+    return `${bar("index.html")}<main id="main" class="lost"><h1 class="title">${title}</h1><p class="q">${retry ? "Check your connection, then try again." : "The link may be old or mistyped."}</p><div class="acts">${retry ? `<a class="btn" href="${retry}">Try again</a>` : ""}<a class="btn${retry ? " alt" : ""}" href="index.html">Back to home</a></div>${list.length ? `<h2>${retry ? "Other projects" : "Projects"}</h2>${SECTION.projects()}` : ""}${foot}</main>`;
   }
 
   function project(id) {
     const p = list.find((x) => x.id === id);
-    if (!p) return lost("Project", "See all projects");
+    if (!p) return PROJECT_ORDER.includes(id) ? lost("Project", `project.html?id=${id}`) : lost("Project");
     document.title = `${p.title} - ${PROFILE.name}`;
     meta(p);
     return `${bar("index.html")}<main id="main" class="pp"><nav class="toc" aria-label="On this page"></nav><article><a class="back" href="index.html#projects">${arrow}Back to projects</a><h1 class="title">${p.title}</h1><p class="date">${p.date}${p.role ? `<span class="as">${p.role.replace(/\d+-person team/, "<span class=\"nw\">$&</span>")}</span>` : ""}</p>${tags(p.tech)}${(p.facts || []).length ? `<dl class="facts">${p.facts.map(([v, l]) => `<div><dt>${l}</dt><dd>${v}</dd></div>`).join("")}</dl>` : ""}${p.links.length ? `<div class="acts docs">${p.links.map((l) => `<a class="btn alt" href="${l.url}" ${ext}>${l.label.replace(/ \((.*)\)$/, "<small>$1</small>")}</a>`).join("")}</div>` : ""}<img class="hero" src="${p.hero || p.image}" alt="${p.title}" width="1600" height="1000" fetchpriority="high"><details class="toc"><summary>On this page</summary><nav></nav></details><div class="body">${p.body}</div><div class="end"><a class="back" href="index.html#projects">${arrow}Back to projects</a><div class="acts"><a class="btn alt" href="${mail.url}">Email me</a>${cv ? `<a class="btn alt" href="${cv.url}" data-cv aria-haspopup="dialog">Résumé</a>` : ""}</div></div>${foot}</article></main>${dialog}`;
@@ -104,7 +106,7 @@
   // Title, description and address of the open project, for search engines and bookmarks.
   function meta(p) {
     const url = "https://ikramjeelani.github.io/portfolio/project.html?id=" + encodeURIComponent(p.id);
-    const desc = `An in-depth look at ${p.title} by ${PROFILE.name}.`;
+    const desc = `${p.summary || p.title + "."} A project by ${PROFILE.name}.`;
     const set = (k, v) => { const m = $(`meta[${k}]`); if (m) m.content = v; };
     set('name="description"', desc); set('property="og:title"', document.title); set('property="og:description"', desc); set('property="og:url"', url);
     set('name="twitter:title"', document.title); set('name="twitter:description"', desc);
@@ -152,12 +154,14 @@
 
   function show(page, id) {
     document.body.dataset.page = page;
-    $("#app").innerHTML = page === "home" ? home() : page === "404" ? lost("Page", "See projects") : project(id);
+    $("#app").innerHTML = page === "home" ? home() : page === "404" ? lost("Page") : project(id);
     $$("[data-gears]").forEach(gears);
     $$("[data-copy]").forEach((c) => { if (!navigator.clipboard) return c.remove(); c.onclick = () => navigator.clipboard.writeText(c.dataset.copy).then(() => { const t = $("span", c); t.textContent = "Copied"; clearTimeout(c.t); c.t = setTimeout(() => (t.textContent = "Copy"), 2000); }, () => {}); });
     if (page === "project") { const a = $('#barnav a[href$="#projects"]'); if (a) a.setAttribute("aria-current", "true"); }
     if (page === "project" && $(".body")) toc();
     const b = $(".bar"), m = $(".menu");
+    const small = matchMedia("(max-width:699px)"), place = () => (small.matches ? m.before($(".theme")) : $("#barnav").after($(".theme")));
+    place(); small.onchange = place;
     const set = (o) => { b.classList.toggle("open", o); m.setAttribute("aria-expanded", o); m.textContent = o ? "Close" : "Menu"; };
     m.onclick = () => set(!b.classList.contains("open"));
     document.onclick = (e) => { if (b.classList.contains("open") && !b.contains(e.target)) set(false); };
@@ -184,7 +188,8 @@
         for (const [k, v] of [["tabindex", "0"], ["role", "group"], ["aria-label", "Picture, scrolls sideways"]]) wide ? pan.setAttribute(k, v) : pan.removeAttribute(k);
         hint.textContent = page ? "Tap the page to open the readable PDF." : wide ? "Swipe sideways to see it all." : "";
         img.removeAttribute("src"); d.classList.add("wait");
-        img.onload = img.onerror = () => d.classList.remove("wait");
+        d.classList.remove("fail"); img.onload = () => d.classList.remove("wait");
+        img.onerror = () => { d.classList.remove("wait"); d.classList.add("fail"); hint.textContent = `The preview didn't load. Try "${link}" above, or check your connection.`; };
         img.style.aspectRatio = `${w} / ${h}`;
         img.style.width = page ? "" : wide ? `${Math.min(w, Math.round(innerWidth * 2.2))}px` : `min(calc(100% - 2 * var(--edge)), calc((100dvh - 130px) * ${(w / h).toFixed(4)})${max ? `, ${max}px` : ""})`;
         img.alt = alt; img.src = src;
@@ -202,6 +207,8 @@
   }
   addEventListener("scroll", () => { if (!spy) spy = requestAnimationFrame(() => { spy = 0; mark(); }); }, { passive: true });
   addEventListener("resize", mark);
+  // A picture that fails to load becomes a quiet empty box, not a white one with a broken icon.
+  document.addEventListener("error", (e) => { if (e.target.tagName === "IMG") e.target.classList.add("broken"); }, true);
   window.Site = { show };
   tint();
   // A project's picture grows from its card into its page, and back. Browsers without

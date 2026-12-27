@@ -281,3 +281,19 @@ dialog[open]{opacity:1;translate:0 0;transition-duration:.26s;transition-timing-
 dialog:not([open]){pointer-events:none}
 [data-page=home] main>footer{border-top:0}
 @media (max-width:359px){#contact li{gap:10px}.contact ul{font-size:var(--t-m)}.copy{min-width:50px}}
+
+/* ===== failures, short screens and printing ===== */
+img.broken{background:var(--card);color:var(--muted);font-size:var(--t-s)}
+dialog.fail .pan{display:none}dialog.fail .hint{display:block;padding:8px 24px 28px;font-size:var(--t-b);color:var(--body)}
+.lost h2{font-size:clamp(28px,3vw,36px);margin:72px 0 24px}
+details.toc .sub a{min-height:44px}
+/* a sideways phone is short: let the header scroll away and give the page the room */
+@media (max-height:480px){.bar{position:relative}}
+@media (prefers-reduced-motion:reduce){.moves{display:none}}
+@media print{
+:root,[data-theme=dark]{--bg:#fff;--card:#fff;--text:#000;--body:#222;--muted:#444;--line:#999;--accent:#b81d24;--tint:#fff;--steel:#ddd;color-scheme:light}
+.bar,.skip,.cue,.copy,.toc,.back,.end,.note,.moves,dialog{display:none!important}
+main.pp{display:block}main,.top,main>section,#contact{min-height:0;padding-block:12px}.top{padding-top:0}
+#contact{background:none;box-shadow:none;clip-path:none}#contact :is(h2,p,a,svg),#contact{color:#000}#contact h2{border-color:#999}
+h2,h3{break-after:avoid}figure,.card,tr,.facts,.train{break-inside:avoid}.body h2{margin-top:28px}
+}

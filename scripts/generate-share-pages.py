@@ -116,12 +116,12 @@ PAGE_TEMPLATE = """<!DOCTYPE html>
 """
 
 
-def build_page(project_id, title, image_rel, name):
+def build_page(project_id, title, image_rel, name, summary=""):
     project_url = f"{SITE_URL}/project.html?id={project_id}"
     # Same "{title} - {name}" shape project.js sets as document.title on the
     # real page, so the two never visibly disagree.
     full_title = f"{title} - {name}"
-    desc = f"An in-depth look at {title} by {name}."
+    desc = f"{summary or title + '.'} A project by {name}."
     image_url = f"{SITE_URL}/{image_rel}"
     w, h = image_dims(image_rel)
     image_dims_tags = (
@@ -203,7 +203,7 @@ def main():
             continue
         titles_by_id[project_id] = title
 
-        page = build_page(project_id, title, image_rel, name)
+        page = build_page(project_id, title, image_rel, name, extract_field(text, "summary"))
         out_path = SHARE_DIR / f"{project_id}.html"
         if not out_path.exists() or read(out_path) != page:
             out_path.write_text(page, encoding="utf-8", newline="\n")

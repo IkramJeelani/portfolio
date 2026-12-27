@@ -32,7 +32,7 @@ window.PROJECT_DATA["dc-motor-speed-controller-using-8051-mcu"] = {
   thumb: "assets/Projects/DC-Motor-Speed-Controller-using-8051-MCU/web/card.webp",
   hero: "assets/Projects/DC-Motor-Speed-Controller-using-8051-MCU/web/display.webp",
   date: "Nov - Dec 2025",
-  summary: "Closed-loop fan control on an 8051. Held speed to within 60 RPM of target in three tests.",
+  summary: "Closed-loop fan control on an 8051 microcontroller. Held speed to within 60 RPM of target in three tests.",
   role: "3-person team",
   facts: [
     ["60 RPM", "largest error in the three tests shown"],

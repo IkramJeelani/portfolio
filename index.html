@@ -58,7 +58,7 @@
   <noscript>
     <main id="main" style="padding:48px 24px;max-width:640px;margin:auto">
       <h1>Ikram Jeelani</h1>
-      <p>Mechatronic Engineering Student, Dubai, UAE. This site needs JavaScript to show the projects.</p>
+      <p>Mechatronic Engineering Student, Dubai, UAE. The full site didn't load. Refresh the page with JavaScript turned on, or use these links.</p>
       <p><a href="mailto:sij777@uowmail.edu.au" style="text-decoration:underline">sij777@uowmail.edu.au</a><br>
       <a href="assets/Resume.pdf" style="text-decoration:underline">Résumé (PDF)</a><br>
       <a href="https://www.linkedin.com/in/ikramjeelani/" style="text-decoration:underline">LinkedIn</a></p>
@@ -69,6 +69,8 @@
   <script src="assets/Projects/DC-Motor-Speed-Controller-using-8051-MCU/project-data.js"></script>
   <script src="assets/Projects/Stapler-CAD-Model/project-data.js"></script>
   <script src="site.js"></script>
+  <!-- If a file above failed to download, show the plain version instead of an empty page. -->
+  <script>if(!document.querySelector("#app main"))document.getElementById("app").innerHTML=document.querySelector("noscript").textContent</script>
   <span id="ready" hidden></span>
 </body>
 </html>

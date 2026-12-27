@@ -93,7 +93,7 @@ window.PROJECT_DATA["model-winch-for-foundry"] = {
   </table>
 
   <figure class="train" data-gears="12/36,12/48,12/60" data-rpm="11000">
-    <figcaption>Scroll to turn it. Red pinions drive the grey gears. The ratios are exact; the shafts are
+    <figcaption><span class="moves">Scroll to turn it. </span>Red pinions drive the grey gears. The ratios are exact; the shafts are
     drawn in a line so every stage is visible.</figcaption>
   </figure>
 
