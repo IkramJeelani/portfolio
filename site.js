@@ -96,7 +96,7 @@
 
   function mark() {
     if (!$("#barnav") || document.body.dataset.page === "404") return;
-    const targets = $$(document.body.dataset.page === "home" ? "main section" : ".body h2,.body h3");
+    const targets = $$(document.body.dataset.page === "home" ? "main section" : ".body>h2,.body>h3");
     const isHome = document.body.dataset.page === "home";
     let cur = isHome ? null : targets[0];
     targets.forEach((t) => { if (t.getBoundingClientRect().top < 120) cur = t; });
@@ -123,7 +123,11 @@
     // Tabbing past the last link closes the menu, so it never covers what has focus.
     b.addEventListener("focusout", (e) => { if (e.relatedTarget && !b.contains(e.relatedTarget)) set(false); });
     // A table that doesn't fit can be reached and scrolled with the keyboard.
-    $$(".scroll").forEach((w) => { if (w.scrollWidth > w.clientWidth + 1) { w.tabIndex = 0; w.setAttribute("role", "region"); w.setAttribute("aria-label", "Table, scrolls sideways"); } });
+    const tables = () => $$(".scroll").forEach((w, i) => {
+      const cut = w.scrollWidth > w.clientWidth + 1;
+      for (const [k, v] of [["tabindex", "0"], ["role", "region"], ["aria-label", `Table ${i + 1}, scrolls sideways`]]) cut ? w.setAttribute(k, v) : w.removeAttribute(k);
+    });
+    tables(); document.fonts.ready.then(tables); onresize = tables;
     const root = document.documentElement;
     $(".theme").onclick = () => { root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark"; tint(); try { localStorage.setItem("theme", root.dataset.theme); } catch (e) {} };
     const d = $("dialog");
@@ -132,9 +136,9 @@
       // w and h reserve the picture's space, so the pop-up doesn't jump while it loads.
       const open = ({ name, url, link, src, alt, w, h, page, max }) => {
         $("h2", d).textContent = name; lk.href = url; lk.textContent = link;
-        d.classList.toggle("page", !!page); // On phones a wide drawing opens bigger than the screen and scrolls sideways.
+        d.classList.toggle("page", !!page); d.classList.toggle("pic", !!max); // On phones a wide drawing opens bigger than the screen and scrolls sideways.
         const pan = $(".pan", d), wide = !page && max && innerWidth < 700 && w > h * 1.15 && w > innerWidth;
-        pan.scrollLeft = 0; pan.tabIndex = wide ? 0 : -1;
+        for (const [k, v] of [["tabindex", "0"], ["role", "group"], ["aria-label", "Picture, scrolls sideways"]]) wide ? pan.setAttribute(k, v) : pan.removeAttribute(k);
         hint.textContent = page ? "Tap the page to open the readable PDF." : wide ? "Swipe sideways to see it all." : "";
         img.removeAttribute("src"); d.classList.add("wait");
         img.onload = img.onerror = () => d.classList.remove("wait");
@@ -142,7 +146,7 @@
         img.style.width = page ? "" : wide ? `${Math.min(w, Math.round(innerWidth * 2.2))}px` : `min(calc(100% - 2 * var(--edge)), calc((100dvh - 130px) * ${(w / h).toFixed(4)})${max ? `, ${max}px` : ""})`;
         img.alt = alt; img.src = src;
         img.onclick = page ? () => { if (innerWidth < 700) lk.click(); } : null;
-        d.showModal(); d.scrollTop = 0;
+        d.showModal(); d.scrollTop = 0; pan.scrollLeft = (pan.scrollWidth - pan.clientWidth) / 2;
       };
       $$("[data-cert]").forEach((el) => (el.onclick = () => { const c = CERTIFICATIONS[el.dataset.cert], tall = c.focus; open({ name: c.name, url: encodeURI(c.url), link: "Open PDF", src: c.preview, alt: `Certificate: ${c.name}`, w: tall ? 848 : 1200, h: tall ? 1200 : 848 }); }));
       // Résumé: same pop-up. Ctrl/Cmd/Shift-click still opens the PDF directly.

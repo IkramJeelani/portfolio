@@ -86,7 +86,7 @@ window.PROJECT_DATA["dc-motor-speed-controller-using-8051-mcu"] = {
   <ul>
     <li><strong>Speed measurement:</strong> Timer1 operates as a free-running 16-bit timer; consecutive rising edges of the tachometer signal (P2.4) are used to measure the pulse period, which is converted to RPM and smoothed with a 3-sample moving average.</li>
 
-    <li><strong>Control loop:</strong> A proportional controller compares the reference RPM with the measured RPM whenever a new sample is available. An effective &plusmn;100 RPM deadband prevents small errors from causing unnecessary corrections: the code ignores errors under 20 RPM, and because it divides the error by 100 in whole numbers, the duty cycle only changes once the error reaches 100 RPM. A maximum duty change of 3 counts per update limits the controller's response and reduces the tendency to overshoot.</li>
+    <li><strong>Control loop:</strong> Whenever a new sample is available, the controller compares the reference RPM with the measured RPM and adds a correction to the duty cycle in proportion to the error. An effective &plusmn;100 RPM deadband prevents small errors from causing unnecessary corrections: the code ignores errors under 20 RPM, and because it divides the error by 100 in whole numbers, the duty cycle only changes once the error reaches 100 RPM. A maximum duty change of 3 counts per update limits the controller's response and reduces the tendency to overshoot.</li>
 
     <li><strong>PWM generation/drive:</strong> Timer0 generates the PWM waveform on P2.3 using interrupts, with the high- and low-time intervals determined by the controller's duty-cycle command. P2.3 drives a MOSFET that switches the fan's supply, converting the controller's output into a variable fan speed.</li>
 
@@ -99,14 +99,12 @@ window.PROJECT_DATA["dc-motor-speed-controller-using-8051-mcu"] = {
   error is mainly the &plusmn;100 RPM deadband: inside it the duty cycle stops changing, so the speed is left
   where it is. A finer correction step would bring it closer. The limited duty change size also helps
   reduce overshoot and oscillation during speed adjustments.</p>
-  <p>The first photo is captioned "Input: 100" in the report. That is a typo: the switch in the photo is set
-  to 011, which matches the 1440 RPM target.</p>
 
   <div class="gallery">
     <figure>
       <img loading="lazy" src="assets/Projects/DC-Motor-Speed-Controller-using-8051-MCU/web/result-140.webp" width="595" height="445"
           alt="Breadboard showing a displayed value of 140, representing 1400 RPM">
-      <figcaption>Input: 011<br>Desired Output: 1440 RPM<br>Actual Output: 1400 RPM</figcaption>
+      <figcaption>Input: 011 (misprinted as 100 in the report)<br>Desired Output: 1440 RPM<br>Actual Output: 1400 RPM</figcaption>
     </figure>
 
     <figure>

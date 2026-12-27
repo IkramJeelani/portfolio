@@ -197,11 +197,8 @@ window.PROJECT_DATA["model-winch-for-foundry"] = {
     <img loading="lazy" src="assets/Projects/Model-Winch-for-Foundry/web/assembly_4.webp" width="547" height="411" alt="Two helical gears mounted on their shafts atop the casing base, checked for mesh alignment before final assembly">
     <figcaption>Gears mounted on their shafts and checked for mesh alignment before committing to final assembly.</figcaption>
   </figure>
-  <figure>
-    <img loading="lazy" src="assets/Projects/Model-Winch-for-Foundry/web/assembly_5.webp" width="1400" height="1050" alt="Fully enclosed acrylic casing with the complete gear train assembled inside">
-    <figcaption>Fully assembled: shaft ends taped at the bearings, plus a taped-in 3D-printed
-    sleeve stiffening the output shaft against bending.</figcaption>
-  </figure>
+  <p>In the finished build, shown at the top of this page, the shaft ends are taped at the bearings and a
+  taped-in 3D-printed sleeve stiffens the output shaft against bending.</p>
 
   <h2>7. Bill of Materials</h2>
   <p>Several parts were revised after the first version (v1), notably switching the shafts from

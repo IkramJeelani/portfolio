@@ -26,7 +26,7 @@ window.PROJECT_DATA["stapler-cad-model"] = {
   that opens and closes. The springs were not modelled.</p>
 
   <figure>
-    <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/web/amazon_basics_stapler.webp" width="1400" height="1333" alt="AmazonBasics stapler product photo, the physical unit that was reverse-engineered">
+    <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/web/amazon_basics_stapler.webp" width="1200" height="531" alt="AmazonBasics stapler product photo, the physical unit that was reverse-engineered">
     <figcaption>The physical stapler (AmazonBasics) used for this project.</figcaption>
   </figure>
 
