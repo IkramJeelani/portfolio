@@ -41,8 +41,6 @@ const RESUME = {
    ones show up:
      • REORDER the page → just reorder the lines below.
      • HIDE a section   → delete (or comment out) its line.
-     • A section also hides automatically if it has no content yet, so you can
-       leave a line here and it simply won't appear until you fill that section.
 
    Valid keys: "experience", "projects", "skills",
                "certifications", "education", "contact"
@@ -64,6 +62,9 @@ const SECTIONS = [
 const GOAL =
   "My goal is to become a design engineer in robotics and automation. " +
   "I'm looking for internships in robotics, automation, or mechatronic design in the UAE.";
+// When you can start and for how long, e.g. "Available from June 2027 for 6 months."
+// Shown right under GOAL. "" = hidden.
+const AVAILABILITY = "";
 const ABOUT =
   "I'm doing my B.Eng (Hons) in Mechatronic Engineering at the University of Wollongong in Dubai, " +
   "after starting at Simon Fraser University in Canada. I love food and One Piece.";
@@ -75,29 +76,10 @@ const ABOUT =
    `tech`   is optional — tags for the tech used in the job (shown under the details).
    `logo`   is optional — a company logo (put the file in assets/). "" = none. */
 const EXPERIENCE = [
-  {
-    role: "Engineering Intern",
-    company: "Acme Robotics",
-    location: "Dubai, UAE",
-    date: "Summer 2024",
-    logo: "assets/Logos/siemens_logo.jpg", // e.g. "assets/acme.png"
-    points: [
-      "Built automated test fixtures that cut QA time by ~30%.Built automated test fixtures that cut QA time by ~30%.",
-      "Wrote firmware for a sensor-calibration rig used across the team.",
-    ],
-    tech: ["C", "Python", "STM32"],
-  },
-  {
-    role: "Undergraduate Researcher",
-    company: "University Lab",
-    location: "Burnaby, BC",
-    date: "2023 - 2024",
-    logo: "assets/Logos/siemens_logo.jpg", // e.g. "assets/lab.png"
-    points: [
-      "Investigated low-power wireless protocols for distributed sensor networks.",
-    ],
-    tech: ["LoRa", "Python", "Embedded C"],
-  },
+  // {
+  //   role: "", company: "", location: "", date: "",
+  //   logo: "", points: [], tech: [],
+  // },
 ];
 
 /* ---------- 4. SKILLS ----------
@@ -130,7 +112,10 @@ const SKILLS = [
 ];
 
 /* ---------- 5. CERTIFICATIONS ----------
-   Shown as a responsive card grid.
+   Shown as cards. Entries with `course: true` go in the smaller "Courses" list below.
+   `thumb`   (optional): a light copy of `preview` for the card
+       (scripts/generate-web-images.py makes it).
+   `focus`   (optional): which part of the picture the card shows, e.g. "50% 50%".
    `logo`    (optional): an issuer/company logo shown on the card. Put the file in
        assets/, e.g. "assets/siemens.png". "" = none.
    `preview` (optional): an image of the certificate itself, shown across the top of
@@ -138,20 +123,16 @@ const SKILLS = [
        preview strip. A screenshot of the credential's first page works well — put it
        in assets/, e.g. "assets/Certifications/previews/cswa.jpg".
    `url`  (optional): link to the credential PDF. "" = none.
-   `hasPdf` (boolean): set true if you have the credential PDF (in `url`). When true,
-       a small open-in icon shows in the card's top-right corner, the card is
-       clickable (opens the PDF), and it gets the hover/tilt effect. Set false for a
-       cert you earned but don't have a PDF for yet — the icon and interactivity are
-       hidden and the card is just a static tile. */
+*/
 const CERTIFICATIONS = [
   {
-    name: "Siemens Mechatronic Systems Certification Program (SMSCP) Assistant",
-    issuer: "Siemens",
-    date: "Sep 2024",
-    logo: "assets/Logos/siemens_logo.jpg", // e.g. "assets/siemens.png"
-    preview: "assets/Certifications/previews/SMSCP-Assistant.jpg",
-    url: "assets/Certifications/SMSCP-Assistant.pdf",
-    hasPdf: true,
+    name: "Certified SOLIDWORKS Design Professional (CSWP)",
+    issuer: "Dassault Systèmes",
+    date: "Jun 2026",
+    logo: "assets/Logos/Dassault_Systèmes_logo.jpg",
+    preview: "assets/Certifications/previews/CSWP.jpg",
+    thumb: "assets/Certifications/previews/thumbs/CSWP.webp",
+    url: "assets/Certifications/CSWP.pdf",
   },
   {
     name: "Certified SOLIDWORKS Design Associate (CSWA)",
@@ -159,17 +140,8 @@ const CERTIFICATIONS = [
     date: "May 2026",
     logo: "assets/Logos/Dassault_Systèmes_logo.jpg",
     preview: "assets/Certifications/previews/CSWA.jpg",
+    thumb: "assets/Certifications/previews/thumbs/CSWA.webp",
     url: "assets/Certifications/CSWA.pdf",
-    hasPdf: true,
-  },
-  {
-    name: "Certified SOLIDWORKS Design Professional (CSWP)",
-    issuer: "Dassault Systèmes",
-    date: "Jun 2026",
-    logo: "assets/Logos/Dassault_Systèmes_logo.jpg",
-    preview: "assets/Certifications/previews/CSWP.jpg",
-    url: "assets/Certifications/CSWP.pdf",
-    hasPdf: true,
   },
   {
     name: "Certified SOLIDWORKS Additive Manufacturing Associate (CSWA-AM)",
@@ -177,8 +149,8 @@ const CERTIFICATIONS = [
     date: "Jun 2026",
     logo: "assets/Logos/Dassault_Systèmes_logo.jpg",
     preview: "assets/Certifications/previews/CSWA_AM.jpg",
+    thumb: "assets/Certifications/previews/thumbs/CSWA_AM.webp",
     url: "assets/Certifications/CSWA_AM.pdf",
-    hasPdf: true,
   },
   {
     name: "Certified SOLIDWORKS Simulation Associate (CSWA-S)",
@@ -186,8 +158,18 @@ const CERTIFICATIONS = [
     date: "Sep 2026",
     logo: "assets/Logos/Dassault_Systèmes_logo.jpg",
     preview: "assets/Certifications/previews/CSWA-S.jpg",
+    thumb: "assets/Certifications/previews/thumbs/CSWA-S.webp",
     url: "assets/Certifications/CSWA-S.pdf",
-    hasPdf: true,
+  },
+  {
+    name: "Siemens Mechatronic Systems Certification Program (SMSCP) Assistant",
+    issuer: "Siemens",
+    date: "Sep 2024",
+    logo: "assets/Logos/siemens_logo.jpg", // e.g. "assets/siemens.png"
+    preview: "assets/Certifications/previews/SMSCP-Assistant.jpg",
+    thumb: "assets/Certifications/previews/thumbs/SMSCP-Assistant.webp",
+    url: "assets/Certifications/SMSCP-Assistant.pdf",
+    focus: "50% 50%",
   },
   {
     name: "MATLAB Onramp",
@@ -195,8 +177,9 @@ const CERTIFICATIONS = [
     date: "Jul 2026",
     logo: "assets/Logos/MathWorks_logo.jpg",
     preview: "assets/Certifications/previews/MATLAB Onramp.jpg",
+    thumb: "assets/Certifications/previews/thumbs/MATLAB Onramp.webp",
     url: "assets/Certifications/MATLAB Onramp.pdf",
-    hasPdf: true,
+    course: true,
   },
   {
     name: "Simulink Onramp",
@@ -204,8 +187,9 @@ const CERTIFICATIONS = [
     date: "Jul 2026",
     logo: "assets/Logos/MathWorks_logo.jpg",
     preview: "assets/Certifications/previews/Simulink Onramp.jpg",
+    thumb: "assets/Certifications/previews/thumbs/Simulink Onramp.webp",
     url: "assets/Certifications/Simulink Onramp.pdf",
-    hasPdf: true,
+    course: true,
   },
   {
     name: "Control Design Onramp with Simulink",
@@ -213,8 +197,9 @@ const CERTIFICATIONS = [
     date: "Jul 2026",
     logo: "assets/Logos/MathWorks_logo.jpg",
     preview: "assets/Certifications/previews/Control Design Onramp with Simulink.jpg",
+    thumb: "assets/Certifications/previews/thumbs/Control Design Onramp with Simulink.webp",
     url: "assets/Certifications/Control Design Onramp with Simulink.pdf",
-    hasPdf: true,
+    course: true,
   },
   {
     name: "Simscape Onramp",
@@ -222,8 +207,9 @@ const CERTIFICATIONS = [
     date: "Jul 2026",
     logo: "assets/Logos/MathWorks_logo.jpg",
     preview: "assets/Certifications/previews/Simscape Onramp.jpg",
+    thumb: "assets/Certifications/previews/thumbs/Simscape Onramp.webp",
     url: "assets/Certifications/Simscape Onramp.pdf",
-    hasPdf: true,
+    course: true,
   },
   {
     name: "Multibody Simulation Onramp",
@@ -231,8 +217,9 @@ const CERTIFICATIONS = [
     date: "Jul 2026",
     logo: "assets/Logos/MathWorks_logo.jpg",
     preview: "assets/Certifications/previews/Multibody Simulation Onramp.jpg",
+    thumb: "assets/Certifications/previews/thumbs/Multibody Simulation Onramp.webp",
     url: "assets/Certifications/Multibody Simulation Onramp.pdf",
-    hasPdf: true,
+    course: true,
   },
   {
     name: "Altium Education - PCB Basic Design Course",
@@ -240,8 +227,9 @@ const CERTIFICATIONS = [
     date: "Nov 2025",
     logo: "assets/Logos/altium_logo.jpg",
     preview: "assets/Certifications/previews/Altium Education - PCB Basic Design Course.jpg",
+    thumb: "assets/Certifications/previews/thumbs/Altium Education - PCB Basic Design Course.webp",
     url: "assets/Certifications/Altium Education - PCB Basic Design Course.pdf",
-    hasPdf: true,
+    course: true,
   },
 ];
 
@@ -249,7 +237,7 @@ const CERTIFICATIONS = [
    `school`            the university name (shown as the heading)
    `location` + `date` shown together under the school, e.g. "Surrey, BC · 2021 - 2025"
    `degree`            normal lead-in text, e.g. "Bachelor of Engineering (Honours) in"
-   `major`             the field of study — shown with a glowing gradient effect
+   `major`             the field of study, shown in the accent colour
    `details`           optional list of bullet points (one string per point)
    `logo`              optional university logo. */
 const EDUCATION = [
@@ -291,7 +279,7 @@ const EDUCATION = [
    ADD a project:
      1. Copy an existing folder under assets/Projects/ (e.g. the one below)
         and edit its project-data.js (field docs are there — id, title,
-        image, date, tech, links, share, body). See the BODY
+        image, date, summary, tech, links, body). See the BODY
         BUILDING BLOCKS below for what to write in `body`.
      2. Add a <script src="assets/Projects/<your-folder>/project-data.js">
         tag in BOTH index.html and project.html, next to the existing one
@@ -364,6 +352,8 @@ const CONTACTS = [
   { label: "Email", url: "mailto:sij777@uowmail.edu.au" },
   { label: "Phone", url: "tel:+971567899674", text: "+971 56 789 9674" },
   { label: "LinkedIn", url: "https://www.linkedin.com/in/ikramjeelani/" },
+  // contactOnly: listed in Contact, but no button in the intro.
+  { label: "GitHub", url: "https://github.com/IkramJeelani", contactOnly: true },
 ];
 
 /* ---- (no need to edit below this line) ---- */
@@ -374,6 +364,7 @@ window.PROFILE = PROFILE;
 window.RESUME = RESUME;
 window.ABOUT = ABOUT;
 window.GOAL = GOAL;
+window.AVAILABILITY = AVAILABILITY;
 window.EXPERIENCE = EXPERIENCE;
 window.SKILLS = SKILLS;
 window.CERTIFICATIONS = CERTIFICATIONS;

@@ -7,12 +7,18 @@
               PROJECT_ORDER. Also becomes the URL: project.html?id=...
               — changing it later breaks any existing link/bookmark.
      title    shown on the card and the project page.
-     image    card thumbnail + page hero background.
+     image    main picture, also used for link previews (JPG or PNG).
+     thumb    optional lighter copy for the home page card.
+     hero     optional lighter copy for the top of the project page.
+              scripts/generate-web-images.py makes both.
      date     free-text, e.g. "Jan 24 - May 24" — omit to hide it.
+     summary  one line on the home page card: what it does and the result.
+     role     optional, shown beside the date, e.g. "Team lead, 4-person team".
+     facts    optional key numbers under the title, [value, label] pairs.
+     skills   optional, names exactly as in SKILLS (data.js). Those skills
+              then link to this project.
      tech     array of tag strings shown on the card and page.
      links    array of { label, url } buttons on the project page.
-     share    true/false — not tied to anything on the site yet, just a
-              plain per-project flag for your own reference/future use.
      body     the free-form "in-depth" page content — an inline template
               string, right here. See data.js §6 for the building blocks
               (headings, images, galleries, tables, video, etc.). Avoid
@@ -23,13 +29,22 @@ window.PROJECT_DATA["dc-motor-speed-controller-using-8051-mcu"] = {
   id: "dc-motor-speed-controller-using-8051-mcu",
   title: "DC Motor Speed Controller",
   image: "assets/Projects/DC-Motor-Speed-Controller-using-8051-MCU/display.jpg",
+  thumb: "assets/Projects/DC-Motor-Speed-Controller-using-8051-MCU/web/card.webp",
+  hero: "assets/Projects/DC-Motor-Speed-Controller-using-8051-MCU/web/display.webp",
   date: "Nov - Dec 2025",
+  summary: "Closed-loop fan control on an 8051. Held speed to within 60 RPM of target in three tests.",
+  role: "3-person team",
+  facts: [
+    ["60 RPM", "largest error in the three tests shown"],
+    ["8", "selectable speeds, 0-2400 RPM"],
+    ["10 RPM", "live display resolution"],
+  ],
+  skills: ["C"],
   tech: ["8051", "PWM", "Closed-Loop Control", "C"],
   links: [
-    { label: "View Report", url: "assets/Projects/DC-Motor-Speed-Controller-using-8051-MCU/report.pdf" },
-    { label: "View Code", url: "https://github.com/IkramJeelani/portfolio/blob/main/assets/Projects/DC-Motor-Speed-Controller-using-8051-MCU/code.c" },
+    { label: "Report (PDF, 1.3 MB)", url: "assets/Projects/DC-Motor-Speed-Controller-using-8051-MCU/report.pdf" },
+    { label: "Code on GitHub", url: "https://github.com/IkramJeelani/portfolio/blob/main/assets/Projects/DC-Motor-Speed-Controller-using-8051-MCU/code.c" },
   ],
-  share: true,
   body: `
   <h2>1. Introduction</h2>
   <p>A closed-loop speed controller for a DC motor/fan using an 8051 development board. A 3-bit DIP switch
@@ -43,9 +58,9 @@ window.PROJECT_DATA["dc-motor-speed-controller-using-8051-mcu"] = {
   <h2>2. How it works</h2>
 
   <figure>
-    <img loading="lazy" src="assets/Projects/DC-Motor-Speed-Controller-using-8051-MCU/schematic.jpg" width="1400" height="901"
+    <img loading="lazy" src="assets/Projects/DC-Motor-Speed-Controller-using-8051-MCU/web/schematic.webp" width="1400" height="901"
         alt="Schematic: 8051, DIP switch, three 7-segment displays, and the MOSFET PWM driver stage">
-    <figcaption>Full schematic — DIP switch input, 8051, multiplexed 7-segment displays, and the MOSFET gate-drive stage for the fan.</figcaption>
+    <figcaption>Full schematic: DIP switch input, 8051, multiplexed 7-segment displays, and the MOSFET gate-drive stage for the fan.</figcaption>
   </figure>
 
   <ul>
@@ -71,7 +86,7 @@ window.PROJECT_DATA["dc-motor-speed-controller-using-8051-mcu"] = {
   <ul>
     <li><strong>Speed measurement:</strong> Timer1 operates as a free-running 16-bit timer; consecutive rising edges of the tachometer signal (P2.4) are used to measure the pulse period, which is converted to RPM and smoothed with a 3-sample moving average.</li>
 
-    <li><strong>Control loop:</strong> A proportional controller compares the reference RPM with the measured RPM whenever a new sample is available. A &plusmn;100 RPM deadband prevents small errors from causing unnecessary corrections, while a maximum duty change of 3 counts per update limits the controller's response and reduces the tendency to overshoot.</li>
+    <li><strong>Control loop:</strong> A proportional controller compares the reference RPM with the measured RPM whenever a new sample is available. An effective &plusmn;100 RPM deadband prevents small errors from causing unnecessary corrections: the code ignores errors under 20 RPM, and because it divides the error by 100 in whole numbers, the duty cycle only changes once the error reaches 100 RPM. A maximum duty change of 3 counts per update limits the controller's response and reduces the tendency to overshoot.</li>
 
     <li><strong>PWM generation/drive:</strong> Timer0 generates the PWM waveform on P2.3 using interrupts, with the high- and low-time intervals determined by the controller's duty-cycle command. P2.3 drives a MOSFET that switches the fan's supply, converting the controller's output into a variable fan speed.</li>
 
@@ -89,19 +104,19 @@ window.PROJECT_DATA["dc-motor-speed-controller-using-8051-mcu"] = {
 
   <div class="gallery">
     <figure>
-      <img loading="lazy" src="assets/Projects/DC-Motor-Speed-Controller-using-8051-MCU/result-140.jpg" width="595" height="445"
+      <img loading="lazy" src="assets/Projects/DC-Motor-Speed-Controller-using-8051-MCU/web/result-140.webp" width="595" height="445"
           alt="Breadboard showing a displayed value of 140, representing 1400 RPM">
-      <figcaption>Input: 100<br>Desired Output: 1440 RPM<br>Actual Output: 1400 RPM</figcaption>
+      <figcaption>Input: 011<br>Desired Output: 1440 RPM<br>Actual Output: 1400 RPM</figcaption>
     </figure>
 
     <figure>
-      <img loading="lazy" src="assets/Projects/DC-Motor-Speed-Controller-using-8051-MCU/result-186.jpg" width="594" height="445"
+      <img loading="lazy" src="assets/Projects/DC-Motor-Speed-Controller-using-8051-MCU/web/result-186.webp" width="594" height="445"
           alt="Breadboard showing a displayed value of 186, representing 1860 RPM">
       <figcaption>Input: 101<br>Desired Output: 1920 RPM<br>Actual Output: 1860 RPM</figcaption>
     </figure>
 
     <figure>
-      <img loading="lazy" src="assets/Projects/DC-Motor-Speed-Controller-using-8051-MCU/result-245.jpg" width="596" height="446"
+      <img loading="lazy" src="assets/Projects/DC-Motor-Speed-Controller-using-8051-MCU/web/result-245.webp" width="596" height="446"
           alt="Breadboard showing a displayed value of 245, representing 2450 RPM">
       <figcaption>Input: 111<br>Desired Output: 2400 RPM<br>Actual Output: 2450 RPM</figcaption>
     </figure>

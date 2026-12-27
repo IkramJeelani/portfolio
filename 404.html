@@ -2,21 +2,21 @@
 <html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
+  <!-- This page can appear at any address on the site, so every link starts from /portfolio/. -->
+  <base href="/portfolio/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Page not found - Ikram Jeelani</title>
   <meta name="robots" content="noindex, follow">
   <meta name="theme-color" content="#111214">
-  <!-- Full /portfolio/ paths on purpose: this page can appear at any address on the site. -->
-  <link rel="icon" type="image/svg+xml" href="/portfolio/favicon.svg">
-  <link rel="stylesheet" href="/portfolio/styles.css">
-  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script src="data.js"></script>
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem("theme")||SETTINGS.theme}catch(e){document.documentElement.dataset.theme=SETTINGS.theme}</script>
 </head>
-<body>
-  <header class="bar"><a class="who" href="/portfolio/" aria-label="Ikram Jeelani, home">IJ</a></header>
-  <main id="main" class="lost">
-    <h1 class="title">Page not found</h1>
-    <p class="q">That page doesn't exist. It may have been renamed or removed.</p>
-    <div class="acts"><a class="btn" href="/portfolio/">Back to home</a><a class="btn alt" href="/portfolio/#projects">See projects</a></div>
-  </main>
+<body data-page="404">
+  <div id="app"></div>
+  <noscript><main style="padding:48px 24px"><h1>Page not found</h1><p><a href="index.html" style="text-decoration:underline">Back to home</a></p></main></noscript>
+  <script>window.PROJECT_DATA = {};</script>
+  <script src="site.js"></script>
 </body>
 </html>

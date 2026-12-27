@@ -6,448 +6,370 @@ window.PROJECT_DATA["stapler-cad-model"] = {
   id: "stapler-cad-model",
   title: "Stapler CAD Model",
   image: "assets/Projects/Stapler-CAD-Model/display.jpg",
+  thumb: "assets/Projects/Stapler-CAD-Model/web/card.webp",
+  hero: "assets/Projects/Stapler-CAD-Model/web/display.webp",
   date: "Nov - Dec 2024",
-  tech: ["SolidWorks", "Reverse Engineering"],
+  summary: "Took a stapler apart, measured all 13 parts by hand and rebuilt it as a moving CAD assembly.",
+  role: "Individual project",
+  facts: [
+    ["13", "parts modelled and assembled"],
+    ["±0.1 mm", "measured by hand"],
+  ],
+  skills: ["SOLIDWORKS"],
+  tech: ["SOLIDWORKS", "Reverse Engineering"],
   links: [],
-  share: true,
   body: `
   <h2>1. Introduction</h2>
-  <p>A full reverse-engineering of a standard office stapler. This individual project for my Engineering Graphics &amp; 
-  Design (MSE 100) course required us to
-  order an AmazonBasics stapler, disassemble it down to its individual parts, measure each one by hand to
-  &plusmn;0.1 mm, and model all 13 components as a fully functional, dimensionally accurate SolidWorks
-  assembly.</p>
+  <p>A full reverse-engineering of a standard office stapler. For this individual project in my Engineering Graphics &amp;
+  Design (MSE 100) course, I took apart an AmazonBasics stapler, measured each part by hand to
+  &plusmn;0.1 mm, and modelled all 13 components in SOLIDWORKS as a dimensionally accurate assembly
+  that opens and closes. The springs were not modelled.</p>
 
   <figure>
-    <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/amazon_basics_stapler.jpg" width="3000" height="2856"
-        alt="AmazonBasics stapler product photo, the physical unit that was reverse-engineered">
-    <figcaption>The physical stapler (AmazonBasics) that was disassembled and reverse-engineered for this project.</figcaption>
+    <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/web/amazon_basics_stapler.webp" width="1400" height="1333" alt="AmazonBasics stapler product photo, the physical unit that was reverse-engineered">
+    <figcaption>The physical stapler (AmazonBasics) used for this project.</figcaption>
   </figure>
 
-  <h2>2. Individual Components</h2>
-  <p><em>Note: springs were not modeled, nor are part of the assembly.</em></p>
+  <h2>2. Assembly</h2>
 
-  <h3>2.1 Part 1</h3>
-  <div class="gallery cols-3">
-    <figure>
-      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_1/isometric.png" width="1186" height="889"
-          alt="Part 1, isometric view">
-      <figcaption>Isometric view</figcaption>
-    </figure>
-    <figure>
-      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_1/front.png" width="1070" height="802"
-          alt="Part 1, front view">
-      <figcaption>Front view</figcaption>
-    </figure>
-    <figure>
-      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_1/top.png" width="940" height="705"
-          alt="Part 1, top view">
-      <figcaption>Top view</figcaption>
-    </figure>
-    <figure>
-      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_1/right.png" width="1112" height="834"
-          alt="Part 1, right view">
-      <figcaption>Right view</figcaption>
-    </figure>
-    <figure>
-      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_1/bottom.png" width="1148" height="860"
-          alt="Part 1, bottom view">
-      <figcaption>Bottom view</figcaption>
-    </figure>
-    <figure>
-      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_1/section.png" width="964" height="723"
-          alt="Part 1, section view">
-      <figcaption>Section view</figcaption>
-    </figure>
-  </div>
-
-  <h3>2.2 Part 2</h3>
-  <div class="gallery cols-3">
-    <figure>
-      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_2/isometric.png" width="1229" height="922"
-          alt="Part 2, isometric view">
-      <figcaption>Isometric view</figcaption>
-    </figure>
-    <figure>
-      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_2/front.png" width="1166" height="875"
-          alt="Part 2, front view">
-      <figcaption>Front view</figcaption>
-    </figure>
-    <figure>
-      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_2/top.png" width="1105" height="829"
-          alt="Part 2, top view">
-      <figcaption>Top view</figcaption>
-    </figure>
-    <figure>
-      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_2/right.png" width="1072" height="804"
-          alt="Part 2, right view">
-      <figcaption>Right view</figcaption>
-    </figure>
-    <figure>
-      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_2/bottom.png" width="1115" height="836"
-          alt="Part 2, bottom view">
-      <figcaption>Bottom view</figcaption>
-    </figure>
-    <figure>
-      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_2/section.png" width="988" height="741"
-          alt="Part 2, section view">
-      <figcaption>Section view</figcaption>
-    </figure>
-  </div>
-
-  <h3>2.3 Part 3</h3>
-  <div class="gallery cols-3">
-    <figure>
-      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_3/isometric.png" width="1068" height="801"
-          alt="Part 3, isometric view">
-      <figcaption>Isometric view</figcaption>
-    </figure>
-    <figure>
-      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_3/front.png" width="1440" height="1080"
-          alt="Part 3, front view">
-      <figcaption>Front view</figcaption>
-    </figure>
-    <figure>
-      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_3/top.png" width="1072" height="804"
-          alt="Part 3, top view">
-      <figcaption>Top view</figcaption>
-    </figure>
-    <figure>
-      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_3/right.png" width="1074" height="805"
-          alt="Part 3, right view">
-      <figcaption>Right view</figcaption>
-    </figure>
-    <figure>
-      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_3/bottom.png" width="1075" height="806"
-          alt="Part 3, bottom view">
-      <figcaption>Bottom view</figcaption>
-    </figure>
-    <figure>
-      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_3/section.png" width="1015" height="762"
-          alt="Part 3, section view">
-      <figcaption>Section view</figcaption>
-    </figure>
-  </div>
-
-  <h3>2.4 Part 4</h3>
-  <div class="gallery cols-3">
-    <figure>
-      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_4/isometric.png" width="1336" height="1001"
-          alt="Part 4, isometric view">
-      <figcaption>Isometric view</figcaption>
-    </figure>
-    <figure>
-      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_4/front.png" width="995" height="747"
-          alt="Part 4, front view">
-      <figcaption>Front view</figcaption>
-    </figure>
-    <figure>
-      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_4/top.png" width="1072" height="804"
-          alt="Part 4, top view">
-      <figcaption>Top view</figcaption>
-    </figure>
-    <figure>
-      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_4/right.png" width="1341" height="1006"
-          alt="Part 4, right view">
-      <figcaption>Right view</figcaption>
-    </figure>
-    <figure>
-      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_4/bottom.png" width="1070" height="802"
-          alt="Part 4, bottom view">
-      <figcaption>Bottom view</figcaption>
-    </figure>
-    <figure>
-      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_4/section.png" width="1447" height="1085"
-          alt="Part 4, section view">
-      <figcaption>Section view</figcaption>
-    </figure>
-  </div>
-
-  <h3>2.5 Part 5</h3>
-  <div class="gallery cols-3">
-    <figure>
-      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_5/isometric.png" width="1099" height="824"
-          alt="Part 5, isometric view">
-      <figcaption>Isometric view</figcaption>
-    </figure>
-    <figure>
-      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_5/front.png" width="1139" height="855"
-          alt="Part 5, front view">
-      <figcaption>Front view</figcaption>
-    </figure>
-    <figure>
-      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_5/top.png" width="1354" height="1015"
-          alt="Part 5, top view">
-      <figcaption>Top view</figcaption>
-    </figure>
-    <figure>
-      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_5/right.png" width="1611" height="1208"
-          alt="Part 5, right view">
-      <figcaption>Right view</figcaption>
-    </figure>
-    <figure>
-      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_5/bottom.png" width="1076" height="807"
-          alt="Part 5, bottom view">
-      <figcaption>Bottom view</figcaption>
-    </figure>
-    <figure>
-      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_5/section.png" width="1040" height="780"
-          alt="Part 5, section view">
-      <figcaption>Section view</figcaption>
-    </figure>
-  </div>
-
-  <h3>2.6 Part 6</h3>
-  <div class="gallery cols-3">
-    <figure>
-      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_6/isometric.png" width="1303" height="981"
-          alt="Part 6, isometric view">
-      <figcaption>Isometric view</figcaption>
-    </figure>
-    <figure>
-      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_6/front.png" width="1076" height="807"
-          alt="Part 6, front view">
-      <figcaption>Front view</figcaption>
-    </figure>
-    <figure>
-      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_6/top.png" width="1402" height="1062"
-          alt="Part 6, top view">
-      <figcaption>Top view</figcaption>
-    </figure>
-    <figure>
-      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_6/right.png" width="781" height="585"
-          alt="Part 6, right view">
-      <figcaption>Right view</figcaption>
-    </figure>
-    <figure>
-      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_6/bottom.png" width="979" height="734"
-          alt="Part 6, bottom view">
-      <figcaption>Bottom view</figcaption>
-    </figure>
-    <figure>
-      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_6/section.png" width="761" height="571"
-          alt="Part 6, section view">
-      <figcaption>Section view</figcaption>
-    </figure>
-  </div>
-
-  <h3>2.7 Part 7</h3>
-  <div class="gallery cols-3">
-    <figure>
-      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_7/isometric.png" width="1008" height="756"
-          alt="Part 7, isometric view">
-      <figcaption>Isometric view</figcaption>
-    </figure>
-    <figure>
-      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_7/front.png" width="776" height="581"
-          alt="Part 7, front view">
-      <figcaption>Front view</figcaption>
-    </figure>
-    <figure>
-      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_7/top.png" width="936" height="702"
-          alt="Part 7, top view">
-      <figcaption>Top view</figcaption>
-    </figure>
-    <figure>
-      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_7/right.png" width="772" height="580"
-          alt="Part 7, right view">
-      <figcaption>Right view</figcaption>
-    </figure>
-    <figure>
-      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_7/bottom.png" width="1116" height="837"
-          alt="Part 7, bottom view">
-      <figcaption>Bottom view</figcaption>
-    </figure>
-    <figure>
-      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_7/section.png" width="1350" height="1012"
-          alt="Part 7, section view">
-      <figcaption>Section view</figcaption>
-    </figure>
-  </div>
-
-  <h3>2.8 Part 8</h3>
-  <div class="gallery cols-3">
-    <figure>
-      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_8/isometric.png" width="1060" height="795"
-          alt="Part 8, isometric view">
-      <figcaption>Isometric view</figcaption>
-    </figure>
-    <figure>
-      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_8/front.png" width="668" height="502"
-          alt="Part 8, front view">
-      <figcaption>Front view</figcaption>
-    </figure>
-    <figure>
-      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_8/top.png" width="509" height="382"
-          alt="Part 8, top view">
-      <figcaption>Top view</figcaption>
-    </figure>
-  </div>
-
-  <h3>2.9 Part 9</h3>
-  <div class="gallery cols-3">
-    <figure>
-      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_9/isometric.png" width="1055" height="791"
-          alt="Part 9, isometric view">
-      <figcaption>Isometric view</figcaption>
-    </figure>
-    <figure>
-      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_9/front.png" width="841" height="630"
-          alt="Part 9, front view">
-      <figcaption>Front view</figcaption>
-    </figure>
-    <figure>
-      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_9/top.png" width="1067" height="800"
-          alt="Part 9, top view">
-      <figcaption>Top view</figcaption>
-    </figure>
-  </div>
-
-  <h3>2.10 Part 10</h3>
-  <div class="gallery cols-3">
-    <figure>
-      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_10/isometric.png" width="934" height="700"
-          alt="Part 10, isometric view">
-      <figcaption>Isometric view</figcaption>
-    </figure>
-    <figure>
-      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_10/front.png" width="1161" height="871"
-          alt="Part 10, front view">
-      <figcaption>Front view</figcaption>
-    </figure>
-    <figure>
-      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_10/top.png" width="664" height="499"
-          alt="Part 10, top view">
-      <figcaption>Top view</figcaption>
-    </figure>
-  </div>
-
-  <h3>2.11 Part 11</h3>
-  <div class="gallery cols-3">
-    <figure>
-      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_11/isometric.png" width="1112" height="835"
-          alt="Part 11, isometric view">
-      <figcaption>Isometric view</figcaption>
-    </figure>
-    <figure>
-      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_11/front.png" width="1170" height="877"
-          alt="Part 11, front view">
-      <figcaption>Front view</figcaption>
-    </figure>
-    <figure>
-      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_11/top.png" width="945" height="709"
-          alt="Part 11, top view">
-      <figcaption>Top view</figcaption>
-    </figure>
-  </div>
-
-  <h3>2.12 Part 12</h3>
-  <div class="gallery cols-3">
-    <figure>
-      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_12/isometric.png" width="938" height="702"
-          alt="Part 12, isometric view">
-      <figcaption>Isometric view</figcaption>
-    </figure>
-    <figure>
-      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_12/top.png" width="938" height="704"
-          alt="Part 12, top view">
-      <figcaption>Top view</figcaption>
-    </figure>
-    <figure>
-      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_12/section.png" width="1458" height="1094"
-          alt="Part 12, section view">
-      <figcaption>Section view</figcaption>
-    </figure>
-  </div>
-
-  <h3>2.13 Part 13</h3>
-  <div class="gallery cols-3">
-    <figure>
-      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_13/isometric.png" width="1264" height="949"
-          alt="Part 13, isometric view">
-      <figcaption>Isometric view</figcaption>
-    </figure>
-    <figure>
-      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_13/front.png" width="835" height="626"
-          alt="Part 13, front view">
-      <figcaption>Front view</figcaption>
-    </figure>
-    <figure>
-      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_13/top.png" width="963" height="722"
-          alt="Part 13, top view">
-      <figcaption>Top view</figcaption>
-    </figure>
-  </div>
-
-  <!-- Copy the 2.1 block above for each additional part (2.14 Part 14, 2.15
-       Part 15, ...), pointing at that part's own folder. -->
-
-  <h2>3. Assembly</h2>
-
-  <h3>3.1 Closed</h3>
+  <h3>2.1 Closed</h3>
   <div class="gallery cols-2">
     <figure>
-      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Assembly/isometric_closed.png" width="976" height="733"
-          alt="Assembly, closed, isometric view">
+      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Assembly/web/isometric_closed.webp" width="1013" height="770" alt="Assembly, closed, isometric view">
       <figcaption>Isometric view</figcaption>
     </figure>
     <figure>
-      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Assembly/right_closed.png" width="1118" height="838"
-          alt="Assembly, closed, right view">
+      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Assembly/web/right_closed.webp" width="1159" height="427" alt="Assembly, closed, right view">
       <figcaption>Right view</figcaption>
     </figure>
   </div>
 
-  <h3>3.2 Open</h3>
+  <h3>2.2 Inside</h3>
+  <p>Section views show how the magazine, pusher rod and driver blade sit between the cover and the base.</p>
   <div class="gallery cols-2">
     <figure>
-      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Assembly/front_top_open.png" width="985" height="739"
-          alt="Assembly, open, front-top view">
-      <figcaption>Front-Top view</figcaption>
+      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Assembly/web/section_iso1.webp" width="1400" height="1082" alt="Assembly, section view from above">
+      <figcaption>Section from above</figcaption>
     </figure>
     <figure>
-      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Assembly/top_open.png" width="959" height="719"
-          alt="Assembly, open, top view">
-      <figcaption>Top view</figcaption>
+      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Assembly/web/section_iso2.webp" width="887" height="803" alt="Assembly, section view from below">
+      <figcaption>Section from below</figcaption>
+    </figure>
+    <figure>
+      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Assembly/web/section_right.webp" width="1188" height="436" alt="Assembly, section view, right">
+      <figcaption>Section, right view</figcaption>
+    </figure>
+    <figure>
+      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Assembly/web/section_right_back.webp" width="1079" height="492" alt="Assembly, section view, right-back">
+      <figcaption>Section, right-back view</figcaption>
     </figure>
   </div>
 
-  <h3>3.3 Section</h3>
-  <div class="gallery cols-2">
+  <h3>2.3 Exploded</h3>
+  <figure>
+    <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Assembly/web/exploded_right.webp" width="1180" height="942" alt="Assembly, exploded view from the right, showing every part in order">
+    <figcaption>Exploded view from the right</figcaption>
+  </figure>
+  <figure>
+    <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Assembly/web/exploded_front.webp" width="358" height="940" alt="Assembly, exploded view from the front">
+    <figcaption>Exploded view from the front</figcaption>
+  </figure>
+
+  <h3>2.4 Open</h3>
+  <figure>
+    <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Assembly/web/top_open.webp" width="999" height="189" alt="Assembly, open, top view">
+    <figcaption>Fully open, top view</figcaption>
+  </figure>
+  <figure>
+    <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Assembly/web/front_top_open.webp" width="150" height="784" alt="Assembly, open, front-top view">
+    <figcaption>Fully open, front-top view</figcaption>
+  </figure>
+
+  <h2>3. The 13 parts</h2>
+  <div class="gallery cols-3">
     <figure>
-      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Assembly/section_iso1.png" width="1557" height="1168"
-          alt="Assembly, section view, isometric 1">
-      <figcaption>Isometric view 1</figcaption>
+      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_1/web/isometric.webp" width="1076" height="730" alt="Top cover, isometric view">
+      <figcaption>Top cover</figcaption>
     </figure>
     <figure>
-      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Assembly/section_iso2.png" width="1024" height="768"
-          alt="Assembly, section view, isometric 2">
-      <figcaption>Isometric view 2</figcaption>
+      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_2/web/isometric.webp" width="1108" height="783" alt="Base, isometric view">
+      <figcaption>Base</figcaption>
     </figure>
     <figure>
-      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Assembly/section_right.png" width="1151" height="864"
-          alt="Assembly, section view, right">
-      <figcaption>Right view</figcaption>
+      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_3/web/isometric.webp" width="1100" height="661" alt="Upper channel, isometric view">
+      <figcaption>Upper channel</figcaption>
     </figure>
     <figure>
-      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Assembly/section_right_back.png" width="1039" height="779"
-          alt="Assembly, section view, right-back">
-      <figcaption>Right-Back view</figcaption>
+      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_4/web/isometric.webp" width="1368" height="885" alt="Staple magazine, isometric view">
+      <figcaption>Staple magazine</figcaption>
+    </figure>
+    <figure>
+      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_5/web/isometric.webp" width="1137" height="694" alt="Bottom plate, isometric view">
+      <figcaption>Bottom plate</figcaption>
+    </figure>
+    <figure>
+      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_6/web/isometric.webp" width="1342" height="838" alt="Anvil plate, isometric view">
+      <figcaption>Anvil plate</figcaption>
+    </figure>
+    <figure>
+      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_7/web/isometric.webp" width="1047" height="741" alt="Staple pusher, isometric view">
+      <figcaption>Staple pusher</figcaption>
+    </figure>
+    <figure>
+      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_8/web/isometric.webp" width="193" height="833" alt="Hinge pin, isometric view">
+      <figcaption>Hinge pin</figcaption>
+    </figure>
+    <figure>
+      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_9/web/isometric.webp" width="1100" height="673" alt="Pusher rod, isometric view">
+      <figcaption>Pusher rod</figcaption>
+    </figure>
+    <figure>
+      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_10/web/isometric.webp" width="289" height="737" alt="Shaped pin, isometric view">
+      <figcaption>Shaped pin</figcaption>
+    </figure>
+    <figure>
+      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_11/web/isometric.webp" width="621" height="864" alt="Driver blade, isometric view">
+      <figcaption>Driver blade</figcaption>
+    </figure>
+    <figure>
+      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_12/web/isometric.webp" width="945" height="699" alt="Anvil pin, isometric view">
+      <figcaption>Anvil pin</figcaption>
+    </figure>
+    <figure>
+      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_13/web/isometric.webp" width="1164" height="976" alt="Anvil button, isometric view">
+      <figcaption>Anvil button</figcaption>
     </figure>
   </div>
 
-  <h3>3.4 Exploded</h3>
-  <div class="gallery cols-2">
+  <details class="more">
+    <summary>Show 47 more views of the parts</summary>
+  <h4>Top cover</h4>
+  <div class="gallery cols-3">
     <figure>
-      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Assembly/exploded_front.png" width="677" height="902"
-          alt="Assembly, exploded view, front">
+      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_1/web/front.webp" width="878" height="769" alt="Top cover, front view">
       <figcaption>Front view</figcaption>
     </figure>
     <figure>
-      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Assembly/exploded_right.png" width="1134" height="1512"
-          alt="Assembly, exploded view, right">
+      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_1/web/top.webp" width="937" height="226" alt="Top cover, top view">
+      <figcaption>Top view</figcaption>
+    </figure>
+    <figure>
+      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_1/web/right.webp" width="1107" height="231" alt="Top cover, right view">
       <figcaption>Right view</figcaption>
     </figure>
+    <figure>
+      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_1/web/bottom.webp" width="1166" height="272" alt="Top cover, bottom view">
+      <figcaption>Bottom view</figcaption>
+    </figure>
+    <figure>
+      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_1/web/section.webp" width="966" height="682" alt="Top cover, section view">
+      <figcaption>Section view</figcaption>
+    </figure>
   </div>
+  <h4>Base</h4>
+  <div class="gallery cols-3">
+    <figure>
+      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_2/web/front.webp" width="1161" height="863" alt="Base, front view">
+      <figcaption>Front view</figcaption>
+    </figure>
+    <figure>
+      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_2/web/top.webp" width="1108" height="300" alt="Base, top view">
+      <figcaption>Top view</figcaption>
+    </figure>
+    <figure>
+      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_2/web/right.webp" width="1108" height="231" alt="Base, right view">
+      <figcaption>Right view</figcaption>
+    </figure>
+    <figure>
+      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_2/web/bottom.webp" width="1125" height="304" alt="Base, bottom view">
+      <figcaption>Bottom view</figcaption>
+    </figure>
+    <figure>
+      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_2/web/section.webp" width="1007" height="726" alt="Base, section view">
+      <figcaption>Section view</figcaption>
+    </figure>
+  </div>
+  <h4>Upper channel</h4>
+  <div class="gallery cols-3">
+    <figure>
+      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_3/web/front.webp" width="789" height="1076" alt="Upper channel, front view">
+      <figcaption>Front view</figcaption>
+    </figure>
+    <figure>
+      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_3/web/top.webp" width="1109" height="146" alt="Upper channel, top view">
+      <figcaption>Top view</figcaption>
+    </figure>
+    <figure>
+      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_3/web/right.webp" width="1108" height="185" alt="Upper channel, right view">
+      <figcaption>Right view</figcaption>
+    </figure>
+    <figure>
+      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_3/web/bottom.webp" width="1113" height="148" alt="Upper channel, bottom view">
+      <figcaption>Bottom view</figcaption>
+    </figure>
+    <figure>
+      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_3/web/section.webp" width="1022" height="748" alt="Upper channel, section view">
+      <figcaption>Section view</figcaption>
+    </figure>
+  </div>
+  <h4>Staple magazine</h4>
+  <div class="gallery cols-3">
+    <figure>
+      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_4/web/front.webp" width="916" height="765" alt="Staple magazine, front view">
+      <figcaption>Front view</figcaption>
+    </figure>
+    <figure>
+      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_4/web/top.webp" width="1108" height="181" alt="Staple magazine, top view">
+      <figcaption>Top view</figcaption>
+    </figure>
+    <figure>
+      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_4/web/right.webp" width="1379" height="187" alt="Staple magazine, right view">
+      <figcaption>Right view</figcaption>
+    </figure>
+    <figure>
+      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_4/web/bottom.webp" width="1109" height="181" alt="Staple magazine, bottom view">
+      <figcaption>Bottom view</figcaption>
+    </figure>
+    <figure>
+      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_4/web/section.webp" width="1400" height="941" alt="Staple magazine, section view">
+      <figcaption>Section view</figcaption>
+    </figure>
+  </div>
+  <h4>Bottom plate</h4>
+  <div class="gallery cols-3">
+    <figure>
+      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_5/web/front.webp" width="1176" height="281" alt="Bottom plate, front view">
+      <figcaption>Front view</figcaption>
+    </figure>
+    <figure>
+      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_5/web/top.webp" width="1380" height="365" alt="Bottom plate, top view">
+      <figcaption>Top view</figcaption>
+    </figure>
+    <figure>
+      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_5/web/right.webp" width="1400" height="109" alt="Bottom plate, right view">
+      <figcaption>Right view</figcaption>
+    </figure>
+    <figure>
+      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_5/web/bottom.webp" width="1109" height="300" alt="Bottom plate, bottom view">
+      <figcaption>Bottom view</figcaption>
+    </figure>
+    <figure>
+      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_5/web/section.webp" width="1080" height="658" alt="Bottom plate, section view">
+      <figcaption>Section view</figcaption>
+    </figure>
+  </div>
+  <h4>Anvil plate</h4>
+  <div class="gallery cols-3">
+    <figure>
+      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_6/web/front.webp" width="1109" height="96" alt="Anvil plate, front view">
+      <figcaption>Front view</figcaption>
+    </figure>
+    <figure>
+      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_6/web/top.webp" width="647" height="1081" alt="Anvil plate, top view">
+      <figcaption>Top view</figcaption>
+    </figure>
+    <figure>
+      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_6/web/right.webp" width="821" height="108" alt="Anvil plate, right view">
+      <figcaption>Right view</figcaption>
+    </figure>
+    <figure>
+      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_6/web/bottom.webp" width="463" height="764" alt="Anvil plate, bottom view">
+      <figcaption>Bottom view</figcaption>
+    </figure>
+    <figure>
+      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_6/web/section.webp" width="798" height="518" alt="Anvil plate, section view">
+      <figcaption>Section view</figcaption>
+    </figure>
+  </div>
+  <h4>Staple pusher</h4>
+  <div class="gallery cols-3">
+    <figure>
+      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_7/web/front.webp" width="816" height="466" alt="Staple pusher, front view">
+      <figcaption>Front view</figcaption>
+    </figure>
+    <figure>
+      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_7/web/top.webp" width="976" height="611" alt="Staple pusher, top view">
+      <figcaption>Top view</figcaption>
+    </figure>
+    <figure>
+      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_7/web/right.webp" width="816" height="301" alt="Staple pusher, right view">
+      <figcaption>Right view</figcaption>
+    </figure>
+    <figure>
+      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_7/web/bottom.webp" width="1152" height="717" alt="Staple pusher, bottom view">
+      <figcaption>Bottom view</figcaption>
+    </figure>
+    <figure>
+      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_7/web/section.webp" width="1154" height="1037" alt="Staple pusher, section view">
+      <figcaption>Section view</figcaption>
+    </figure>
+  </div>
+  <h4>Hinge pin</h4>
+  <div class="gallery cols-3">
+    <figure>
+      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_8/web/front.webp" width="133" height="545" alt="Hinge pin, front view">
+      <figcaption>Front view</figcaption>
+    </figure>
+    <figure>
+      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_8/web/top.webp" width="392" height="394" alt="Hinge pin, top view">
+      <figcaption>Top view</figcaption>
+    </figure>
+  </div>
+  <h4>Pusher rod</h4>
+  <div class="gallery cols-3">
+    <figure>
+      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_9/web/front.webp" width="645" height="645" alt="Pusher rod, front view">
+      <figcaption>Front view</figcaption>
+    </figure>
+    <figure>
+      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_9/web/top.webp" width="1108" height="84" alt="Pusher rod, top view">
+      <figcaption>Top view</figcaption>
+    </figure>
+  </div>
+  <h4>Shaped pin</h4>
+  <div class="gallery cols-3">
+    <figure>
+      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_10/web/front.webp" width="324" height="905" alt="Shaped pin, front view">
+      <figcaption>Front view</figcaption>
+    </figure>
+    <figure>
+      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_10/web/top.webp" width="510" height="512" alt="Shaped pin, top view">
+      <figcaption>Top view</figcaption>
+    </figure>
+  </div>
+  <h4>Driver blade</h4>
+  <div class="gallery cols-3">
+    <figure>
+      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_11/web/front.webp" width="854" height="908" alt="Driver blade, front view">
+      <figcaption>Front view</figcaption>
+    </figure>
+    <figure>
+      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_11/web/top.webp" width="971" height="357" alt="Driver blade, top view">
+      <figcaption>Top view</figcaption>
+    </figure>
+  </div>
+  <h4>Anvil pin</h4>
+  <div class="gallery cols-3">
+    <figure>
+      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_12/web/top.webp" width="972" height="382" alt="Anvil pin, top view">
+      <figcaption>Top view</figcaption>
+    </figure>
+    <figure>
+      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_12/web/section.webp" width="398" height="1123" alt="Anvil pin, section view">
+      <figcaption>Section view</figcaption>
+    </figure>
+  </div>
+  <h4>Anvil button</h4>
+  <div class="gallery cols-3">
+    <figure>
+      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_13/web/front.webp" width="645" height="642" alt="Anvil button, front view">
+      <figcaption>Front view</figcaption>
+    </figure>
+    <figure>
+      <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_13/web/top.webp" width="880" height="761" alt="Anvil button, top view">
+      <figcaption>Top view</figcaption>
+    </figure>
+  </div>
+  </details>
   `,
 };

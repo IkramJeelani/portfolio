@@ -18,7 +18,7 @@ deployed straight to GitHub Pages.
 | `styles.css` | All styling: colours for both themes at the top, responsive layout |
 | `assets/Resume.pdf` | The résumé shown in the Résumé pop-up. Replace the file to update it; the pre-commit hook redraws `assets/Resume-preview.jpg` |
 | `assets/og-image.png` | Picture shown when the site is shared |
-| `scripts/` | Pre-commit helpers (via `.githooks/`): project share pages and certificate previews |
+| `scripts/` | Pre-commit helpers (via `.githooks/`): project share pages and certificate previews. `generate-web-images.py` is run by hand and makes the light picture copies in the `web/` and `thumbs/` folders |
 
 No dependencies at runtime: fonts are self-hosted, and nothing loads from other sites.
 
