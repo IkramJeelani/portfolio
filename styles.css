@@ -140,3 +140,15 @@ section>h2{font-size:44px;border-bottom:2px solid var(--line);padding-bottom:14p
 article footer{margin-top:var(--gap)}
 .contact a{white-space:nowrap}
 @media (max-width:699px){.lead .acts{flex-wrap:nowrap;gap:8px}.lead .btn{flex:1;max-width:160px;text-align:center;padding:12px 6px;white-space:nowrap}}
+
+/* ===== one section per screen (--bar is the header height, --foot the footer) ===== */
+:root{--bar:72px;--foot:94px}
+@media (max-width:699px){:root{--bar:64px}}
+.top{min-height:calc(100vh - var(--bar));min-height:calc(100svh - var(--bar))}
+main>section{display:flex;flex-direction:column;justify-content:center;min-height:calc(100vh - var(--bar));min-height:calc(100svh - var(--bar));padding-block:48px;scroll-margin-top:-24px}
+/* Contact leaves room for the footer, so both share the last screen */
+#contact{min-height:calc(100vh - var(--bar) - var(--foot));min-height:calc(100svh - var(--bar) - var(--foot))}
+@media (min-width:900px){.top{grid-template-columns:minmax(0,1fr) min(33vw,max(400px,44vh),500px)}}
+@media (max-width:699px){main>section{scroll-margin-top:-20px}}
+/* phones: smaller photo and gaps so the whole intro fits on one screen */
+@media (max-width:699px){.top{gap:32px;padding:28px 0 36px;align-content:center}.ph{width:clamp(120px,18vh,220px)}}
