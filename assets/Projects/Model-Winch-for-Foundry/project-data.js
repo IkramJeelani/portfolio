@@ -92,6 +92,11 @@ window.PROJECT_DATA["model-winch-for-foundry"] = {
     </tbody>
   </table>
 
+  <figure class="train" data-gears="12/36,12/48,12/60" data-rpm="11000">
+    <figcaption>Scroll to turn it. Red pinions drive the grey gears. The ratios are exact; the shafts are
+    drawn in a line so every stage is visible.</figcaption>
+  </figure>
+
   <h2>3. CAD Modelling</h2>
   <p>The full assembly was modelled in Fusion 360, shown in the following views:</p>
   <div class="gallery cols-2">

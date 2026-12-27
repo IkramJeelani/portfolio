@@ -30,7 +30,7 @@
     skills: () => `<div class="skills">${SKILLS.map((s) => `<div class="card"><h3>${s.category}</h3><ul>${s.items.map((i) => { const p = proof(i); return `<li>${p ? `<a href="project.html?id=${p.id}" title="See ${p.title}">${i}</a>` : i}</li>`; }).join("")}</ul></div>`).join("")}</div>${SKILLS.some((k) => k.items.some(proof)) ? `<p class="note">Underlined skills link to a project that uses them.</p>` : ""}`,
     certifications: () => { const C = CERTIFICATIONS.filter((c) => !c.course), K = CERTIFICATIONS.filter((c) => c.course); return `<div class="certs">${C.map(cert).join("")}</div>${K.length ? `<h3 class="subh">Courses</h3><div class="courses">${K.map(course).join("")}</div>` : ""}`; },
     education: () => `<ol class="line-up">${EDUCATION.map((e) => line(e, e.school, `${e.degree} <b>${e.major}</b>`)).join("")}</ol>`,
-    contact: () => `<div class="contact"><p>Interested in working together or want to know more? Get in touch.</p><ul><li>${svg(ICON.pin, 22)}<span>${PROFILE.location}</span></li><li>${svg(ICON.mail, 22)}<a href="${mail.url}">${mail.url.slice(7)}</a></li>${phone ? `<li>${svg(ICON.phone, 22)}<a href="${phone.url}">${phone.text || phone.url.slice(4)}</a></li>` : ""}${others.map((c) => `<li>${svg(ICON.link, 22)}<a href="${c.url}" ${ext}>${c.url.replace(/^https?:\/\/(www\.)?|\/$/g, "")}</a></li>`).join("")}${cv ? `<li>${svg(ICON.file, 22)}<a href="${cv.url}" data-cv aria-haspopup="dialog" ${ext}>Résumé</a></li>` : ""}</ul></div>`,
+    contact: () => `<div class="contact"><p>Interested in working together or want to know more? Get in touch.</p><ul><li>${svg(ICON.pin, 22)}<span>${PROFILE.location}</span></li><li>${svg(ICON.mail, 22)}<a href="${mail.url}">${mail.url.slice(7)}</a><button class="copy" data-copy="${mail.url.slice(7)}" aria-label="Copy email address"><span aria-live="polite">Copy</span></button></li>${phone ? `<li>${svg(ICON.phone, 22)}<a href="${phone.url}">${phone.text || phone.url.slice(4)}</a></li>` : ""}${others.map((c) => `<li>${svg(ICON.link, 22)}<a href="${c.url}" ${ext}>${c.url.replace(/^https?:\/\/(www\.)?|\/$/g, "")}</a></li>`).join("")}${cv ? `<li>${svg(ICON.file, 22)}<a href="${cv.url}" data-cv aria-haspopup="dialog" ${ext}>Résumé</a></li>` : ""}</ul></div>`,
   };
 
   // One pop-up for certificates, the résumé and enlarged project pictures.
@@ -38,7 +38,7 @@
 
   function home() {
     document.title = `${PROFILE.name} - Portfolio`;
-    return `${bar("")}<main id="main"><div class="top" id="top"><div class="ph"><img src="${PROFILE.photo}" alt="${PROFILE.name}" width="687" height="900"></div><div class="lead"><h1>${PROFILE.name}</h1><p class="role">${PROFILE.role}</p><p class="goal">${GOAL}${window.AVAILABILITY ? ` ${AVAILABILITY}` : ""}</p><p>${ABOUT}</p>${acts}<a class="cue" href="#${SECTIONS[0]}">${LABEL[SECTIONS[0]]}${down}</a></div></div>${SECTIONS.map((k, i) => `<section id="${k}"><h2><span class="no" aria-hidden="true">0${i + 1} / </span>${LABEL[k]}</h2>${SECTION[k]()}</section>`).join("")}${foot}</main>${dialog}`;
+    return `${bar("")}<main id="main"><div class="top" id="top"><div class="ph"><img src="${PROFILE.photo}" alt="${PROFILE.name}" width="687" height="900"></div><div class="lead"><h1>${PROFILE.name}</h1><p class="role">${PROFILE.role}</p><p class="goal">${GOAL}${window.AVAILABILITY ? ` ${AVAILABILITY}` : ""}</p><p>${ABOUT}</p>${acts}<a class="cue" href="#${SECTIONS[0]}">${LABEL[SECTIONS[0]]}${down}</a></div></div>${SECTIONS.map((k) => `<section id="${k}"><h2>${LABEL[k]}</h2>${SECTION[k]()}</section>`).join("")}${foot}</main>${dialog}`;
   }
 
   function lost(what, all) {
@@ -51,7 +51,48 @@
     if (!p) return lost("Project", "See all projects");
     document.title = `${p.title} - ${PROFILE.name}`;
     meta(p);
-    return `${bar("index.html")}<main id="main" class="pp"><nav class="toc" aria-label="On this page"></nav><article><a class="back" href="index.html#projects">${arrow}Back to projects</a><h1 class="title">${p.title}</h1><p class="date">${p.date}${p.role ? `<span class="as">${p.role.replace(/\d+-person team/, "<span class=\"nw\">$&</span>")}</span>` : ""}</p>${tags(p.tech)}${(p.facts || []).length ? `<dl class="facts">${p.facts.map(([v, l]) => `<div><dt>${l}</dt><dd>${v}</dd></div>`).join("")}</dl>` : ""}${p.links.length ? `<div class="acts">${p.links.map((l) => `<a class="btn alt" href="${l.url}" ${ext}>${l.label}</a>`).join("")}</div>` : ""}<img class="hero" src="${p.hero || p.image}" alt="${p.title}" width="1600" height="1000" fetchpriority="high"><details class="toc"><summary>On this page</summary><nav></nav></details><div class="body">${p.body}</div><div class="end"><a class="back" href="index.html#projects">${arrow}Back to projects</a><div class="acts"><a class="btn alt" href="${mail.url}">Email me</a>${cv ? `<a class="btn alt" href="${cv.url}" data-cv aria-haspopup="dialog">Résumé</a>` : ""}</div></div>${foot}</article></main>${dialog}`;
+    return `${bar("index.html")}<main id="main" class="pp"><nav class="toc" aria-label="On this page"></nav><article><a class="back" href="index.html#projects">${arrow}Back to projects</a><h1 class="title">${p.title}</h1><p class="date">${p.date}${p.role ? `<span class="as">${p.role.replace(/\d+-person team/, "<span class=\"nw\">$&</span>")}</span>` : ""}</p>${tags(p.tech)}${(p.facts || []).length ? `<dl class="facts">${p.facts.map(([v, l]) => `<div><dt>${l}</dt><dd>${v}</dd></div>`).join("")}</dl>` : ""}${p.links.length ? `<div class="acts docs">${p.links.map((l) => `<a class="btn alt" href="${l.url}" ${ext}>${l.label.replace(/ \((.*)\)$/, "<small>$1</small>")}</a>`).join("")}</div>` : ""}<img class="hero" src="${p.hero || p.image}" alt="${p.title}" width="1600" height="1000" fetchpriority="high"><details class="toc"><summary>On this page</summary><nav></nav></details><div class="body">${p.body}</div><div class="end"><a class="back" href="index.html#projects">${arrow}Back to projects</a><div class="acts"><a class="btn alt" href="${mail.url}">Email me</a>${cv ? `<a class="btn alt" href="${cv.url}" data-cv aria-haspopup="dialog">Résumé</a>` : ""}</div></div>${foot}</article></main>${dialog}`;
+  }
+
+  // A gearbox drawn from its tooth counts, with real (involute) tooth shapes. It turns as the
+  // page scrolls, every gear at its true ratio. data-gears="12/36,12/48", data-rpm = input speed.
+  function gears(box) {
+    const P = Math.PI, stages = box.dataset.gears.split(",").map((s) => s.split("/").map(Number)), rpm = +box.dataset.rpm;
+    const at = (r, a) => `${(r * Math.cos(a)).toFixed(3)} ${(r * Math.sin(a)).toFixed(3)}`;
+    const inv = (a) => Math.tan(a) - a, cos30 = Math.cos(P / 6);
+    const wheel = (n, cls) => {
+      const r = n / 2, tip = r + cos30, root = r - 1.25 * cos30, base = r * Math.cos(P / 9), half = (R) => P / (2 * n) - 0.012 * (12 / n) + inv(P / 9) - (R > base ? inv(Math.acos(base / R)) : 0);
+      const flank = [0, 0.25, 0.5, 0.75, 1].map((t) => Math.max(root, base) + (tip - Math.max(root, base)) * t);
+      let d = "";
+      for (let i = 0; i < n; i++) {
+        const c = (2 * P * i) / n, pts = [at(root, c - half(root)), ...flank.map((R) => at(R, c - half(R))), ...flank.slice().reverse().map((R) => at(R, c + half(R))), at(root, c + half(root))];
+        d += (i ? "L" : "M") + pts.join("L");
+      }
+      d += "Z";
+      const hole = (x, y, q) => `M${x + q} ${y}A${q} ${q} 0 1 0 ${x - q} ${y}A${q} ${q} 0 1 0 ${x + q} ${y}Z`;
+      if (n > 20) for (let i = 0; i < 5; i++) { const a = (2 * P * i) / 5, m = r * 0.62; d += hole(+(m * Math.cos(a)).toFixed(3), +(m * Math.sin(a)).toFixed(3), r * 0.17); }
+      return `<path class="${cls}" fill-rule="evenodd" d="${d}"/>`;
+    };
+    const X = [0], speed = [rpm]; stages.forEach(([a, b], i) => { X.push(X[i] + (a + b) / 2); speed.push((speed[i] * a) / b); });
+    const big = Math.max(...stages.map((s) => s[1])) / 2 + 2, L = -stages[0][0] / 2 - 2, W = X[X.length - 1] + stages[stages.length - 1][1] / 2 + 2 - L;
+    // Each stage sits in front of the one before it, as in the real gearbox.
+    const parts = stages.map(([a, b], i) => `<g data-s="${i + 1}" transform="translate(${X[i + 1]})"><g>${wheel(b, "g")}</g></g><g data-s="${i}" transform="translate(${X[i]})"><g>${wheel(a, "d")}<circle class="ax" r="2.2"/><path class="fl" d="M-1.840 1.200H1.840"/></g></g>`).join("") + `<g data-s="${stages.length}" transform="translate(${X[stages.length]})"><g><circle class="ax" r="2.2"/><path class="fl" d="M-1.840 1.200H1.840"/></g></g>`;
+    const name = (i) => (i === 0 ? "Motor" : i === stages.length ? "Output" : `Shaft ${i + 1}`), num = (v) => Math.round(v).toLocaleString("en");
+    box.insertAdjacentHTML("afterbegin", `<svg viewBox="${L} ${-big} ${W} ${2 * big}" role="img" aria-label="Gearbox drawing: ${stages.map(([a, b]) => `${a} teeth drive ${b}`).join(", then ")}. ${num(rpm)} RPM in, ${num(speed[speed.length - 1])} RPM out.">${parts}</svg><ol class="speeds">${speed.map((v, i) => `<li style="--x:${(((X[i] - L) / W) * 100).toFixed(2)}%"><b>${num(v)}</b><span>${name(i)}<i> RPM</i></span></li>`).join("")}</ol>`);
+    const G = $$("[data-s]", box).map((g) => [+g.dataset.s, g.firstChild]);
+    const turn = (t) => {
+      const th = [t]; stages.forEach(([a, b], i) => th.push(P + P / b - (th[i] * a) / b));
+      G.forEach(([s, g]) => g.setAttribute("transform", `rotate(${((th[s] * 180) / P).toFixed(2)})`));
+    };
+    turn(0);
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    // One screen of scrolling turns the motor pinion about six times, and the output about a tenth of a turn.
+    let now = 0, live = false, busy = 0;
+    const goal = () => ((innerHeight - box.getBoundingClientRect().top) / innerHeight) * 12 * P;
+    const step = () => { const g = goal(); now += (g - now) * 0.12; turn(now); busy = live && Math.abs(g - now) > 0.004 ? requestAnimationFrame(step) : 0; };
+    const wake = () => { if (live && !busy) busy = requestAnimationFrame(step); };
+    new IntersectionObserver(([e]) => { live = e.isIntersecting; if (live && !now) now = goal(); wake(); }, { rootMargin: "80px" }).observe(box);
+    addEventListener("scroll", wake, { passive: true });
   }
 
   // Browser toolbar colour on phones follows the theme.
@@ -112,6 +153,8 @@
   function show(page, id) {
     document.body.dataset.page = page;
     $("#app").innerHTML = page === "home" ? home() : page === "404" ? lost("Page", "See projects") : project(id);
+    $$("[data-gears]").forEach(gears);
+    $$("[data-copy]").forEach((c) => { if (!navigator.clipboard) return c.remove(); c.onclick = () => navigator.clipboard.writeText(c.dataset.copy).then(() => { const t = $("span", c); t.textContent = "Copied"; clearTimeout(c.t); c.t = setTimeout(() => (t.textContent = "Copy"), 2000); }, () => {}); });
     if (page === "project") { const a = $('#barnav a[href$="#projects"]'); if (a) a.setAttribute("aria-current", "true"); }
     if (page === "project" && $(".body")) toc();
     const b = $(".bar"), m = $(".menu");
@@ -161,6 +204,12 @@
   addEventListener("resize", mark);
   window.Site = { show };
   tint();
+  // A project's picture grows from its card into its page, and back. Browsers without
+  // page transitions just load the page normally.
+  const cardPic = (url) => { const id = url && new URL(url).searchParams.get("id"); return id && $(`.proj[href$="id=${CSS.escape(id)}"] img`); };
+  const morph = (vt, url) => { const i = cardPic(url); if (!i) return; i.style.viewTransitionName = "picture"; vt.finished.finally(() => (i.style.viewTransitionName = "")); };
+  addEventListener("pageswap", (e) => { if (e.viewTransition && e.activation) morph(e.viewTransition, e.activation.entry.url); });
+  addEventListener("pagereveal", (e) => { if (e.viewTransition && window.navigation && navigation.activation && navigation.activation.from) morph(e.viewTransition, navigation.activation.from.url); });
   // Pages restored by the Back button pick up a theme changed since.
   addEventListener("pageshow", (e) => { if (e.persisted) { try { document.documentElement.dataset.theme = localStorage.getItem("theme") || SETTINGS.theme; } catch (x) {} tint(); } });
   if (!window.PREVIEW) {
