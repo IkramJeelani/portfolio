@@ -7,7 +7,7 @@
    What a first-time visitor sees (they can still toggle the theme from the nav bar).
    theme: "dark" or "light" */
 const SETTINGS = {
-  theme: "light",
+  theme: "dark",
 };
 
 /* ---------- 1. YOU ---------- */
@@ -17,23 +17,16 @@ const PROFILE = {
   role: "Mechatronic Engineering Student",
   location: "Dubai, UAE", // shown as the first row of Contact Information
   bio: "",
-  // Shown beside the About text under your name. Put the file in assets/,
-  // e.g. "assets/me.jpg". "" (or false) = no photo — About is then centered
-  // instead of split into a left text / right photo layout.
+  // Shown next to your name. Put the file in assets/, e.g. "assets/me.jpg".
   photo: "assets/my_image.jpeg",
 };
 
 /* ---------- 1b. RESUME / CV ----------
-   A button in the nav bar, next to the theme toggle, always present from
-   the first load. Clicking it opens the SAME in-page PDF viewer
-   used for certifications — visitors see it without leaving the site.
-   `show`:  true -> button appears. false -> hidden, no button at all.
-   `label`: the text shown next to the icon.
-   `url`:   path to your resume PDF. Put the file in assets/ (e.g.
-            "assets/Resume.pdf") and point url at it — same as a certification's
-            `url`, a GitHub "blob" link also works and is resolved automatically. */
+   Adds a button next to "Email me" and a row in Contact.
+   To update it, replace assets/Resume.pdf with the new file.
+   `show`: true -> shown. false -> hidden everywhere. */
 const RESUME = {
-  show: false, // assets/Resume.pdf doesn't exist yet — flip true once it's added, or it 404s
+  show: true,
   label: "Résumé", // text shown next to the icon
   url: "assets/Resume.pdf",
 };
@@ -63,20 +56,14 @@ const SECTIONS = [
 ];
 
 /* ---------- 2. ABOUT ----------
-   Shown in the hero, right under your name — text on the left, PROFILE.photo
-   on the right (or centered if you haven't set a photo). Plain text (you may
-   use simple HTML like <strong>…</strong> if you want). Leave it "" to hide
-   this block entirely. */
+   Shown under your name, next to PROFILE.photo. GOAL is the larger text and
+   ABOUT is the smaller text below it. Plain text, or simple HTML. */
+const GOAL =
+  "My goal is to become a design engineer in robotics and automation. " +
+  "I'm looking for internships in robotics, automation, or mechatronic design in the UAE.";
 const ABOUT =
-  "Mechatronics student who designs robots end to end." +
-  "<br><br>" +
   "I'm doing my B.Eng (Hons) in Mechatronic Engineering at the University of Wollongong in Dubai, " +
-  "after starting at Simon Fraser University in Canada." +
-  "<br><br>" +
-  "My goal is to become a design engineer in robotics and automation. I'm looking for internships " +
-  "in robotics, automation, or mechatronic design in the UAE." +
-  "<br><br>" +
-  "I love food and One Piece.";
+  "after starting at Simon Fraser University in Canada. I love food and One Piece.";
 
 /* ---------- 3. EXPERIENCE ----------
    ADD/REMOVE a role by copying or deleting a { ... } block.
@@ -266,7 +253,7 @@ const EDUCATION = [
   {
     school: "University of Wollongong in Dubai",
     location: "Dubai, UAE",
-    date: "2026 - 2027",
+    date: "2026 - Expected 2027",
     degree: "Bachelor of Engineering (Honours) in",
     major: "Mechatronic Engineering",
     details: ["Transfer student from Simon Fraser University."],
@@ -305,7 +292,7 @@ const EDUCATION = [
         BUILDING BLOCKS below for what to write in `body`.
      2. Add a <script src="assets/Projects/<your-folder>/project-data.js">
         tag in BOTH index.html and project.html, next to the existing one
-        (must load before main.js / project.js).
+        (must load before site.js).
      3. Add its id to the array below.
    REORDER:  reorder the ids below.
    REMOVE:   delete its id below (and, if you want it fully gone, its script
@@ -360,7 +347,7 @@ const PROJECT_ORDER = ["model-winch-for-foundry", "dc-motor-speed-controller-usi
 
    Model Winch for Foundry:
      https://ikramjeelani.github.io/portfolio/share/model-winch-for-foundry.html
-   DC Motor Speed Controller using 8051 MCU:
+   DC Motor Speed Controller:
      https://ikramjeelani.github.io/portfolio/share/dc-motor-speed-controller-using-8051-mcu.html
    Stapler CAD Model:
      https://ikramjeelani.github.io/portfolio/share/stapler-cad-model.html
@@ -369,9 +356,10 @@ const PROJECT_ORDER = ["model-winch-for-foundry", "dc-motor-speed-controller-usi
 /* ---------- 7. CONTACTS ----------
    ADD a contact:    copy a { ... } line and edit it.
    REMOVE a contact:  delete its line.
-   Use a "mailto:" url for email; https links open in a new tab.   */
+   Use a "mailto:" url for email and "tel:" for phone; https links open in a new tab.   */
 const CONTACTS = [
-  { label: "Email", url: "mailto:ikram.jeelani05@hotmail.com" },
+  { label: "Email", url: "mailto:sij777@uowmail.edu.au" },
+  { label: "Phone", url: "tel:+971567899674", text: "+971 56 789 9674" },
   { label: "LinkedIn", url: "https://www.linkedin.com/in/ikramjeelani/" },
 ];
 
@@ -382,6 +370,7 @@ window.SECTIONS = SECTIONS;
 window.PROFILE = PROFILE;
 window.RESUME = RESUME;
 window.ABOUT = ABOUT;
+window.GOAL = GOAL;
 window.EXPERIENCE = EXPERIENCE;
 window.SKILLS = SKILLS;
 window.CERTIFICATIONS = CERTIFICATIONS;

@@ -1,7 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <!-- Static fallback only: branding.js replaces this at runtime with a
-       theme-synced version. Kept identical to the JS output for the default
-       (light) theme so the icon doesn't visibly swap after load. -->
-  <rect width="64" height="64" rx="14" fill="#fafafa"/>
-  <text x="32" y="33" dominant-baseline="central" font-family="Segoe UI, Arial, sans-serif" font-size="32" font-weight="800" fill="#2563eb" text-anchor="middle">IJ</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path fill="#b81d24" d="M0 0h64v64H0z"/><path fill="#fff" d="M15.8 51V13H22.9V51Z M36.9 51.7Q31.8 51.7 29 49.2Q26.2 46.7 26.2 42V39H33.2V41.4Q33.2 45.6 36.9 45.6Q40.5 45.6 40.5 41.4V13H47.6V42Q47.6 46.7 44.9 49.2Q42.1 51.7 36.9 51.7Z"/></svg>

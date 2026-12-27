@@ -21,9 +21,9 @@
 window.PROJECT_DATA = window.PROJECT_DATA || {};
 window.PROJECT_DATA["dc-motor-speed-controller-using-8051-mcu"] = {
   id: "dc-motor-speed-controller-using-8051-mcu",
-  title: "DC Motor Speed Controller using 8051 MCU",
+  title: "DC Motor Speed Controller",
   image: "assets/Projects/DC-Motor-Speed-Controller-using-8051-MCU/display.jpg",
-  date: "Nov 25 - Dec 25",
+  date: "Nov - Dec 2025",
   tech: ["8051", "PWM", "Closed-Loop Control", "C"],
   links: [
     { label: "View Report", url: "assets/Projects/DC-Motor-Speed-Controller-using-8051-MCU/report.pdf" },
@@ -71,7 +71,7 @@ window.PROJECT_DATA["dc-motor-speed-controller-using-8051-mcu"] = {
   <ul>
     <li><strong>Speed measurement:</strong> Timer1 operates as a free-running 16-bit timer; consecutive rising edges of the tachometer signal (P2.4) are used to measure the pulse period, which is converted to RPM and smoothed with a 3-sample moving average.</li>
 
-    <li><strong>Control loop:</strong> A proportional controller compares the reference RPM with the measured RPM whenever a new sample is available. A &plusmn;20 RPM deadband prevents small errors from causing unnecessary corrections, while a maximum duty change of 3 counts per update limits the controller's response and reduces the tendency to overshoot.</li>
+    <li><strong>Control loop:</strong> A proportional controller compares the reference RPM with the measured RPM whenever a new sample is available. A &plusmn;100 RPM deadband prevents small errors from causing unnecessary corrections, while a maximum duty change of 3 counts per update limits the controller's response and reduces the tendency to overshoot.</li>
 
     <li><strong>PWM generation/drive:</strong> Timer0 generates the PWM waveform on P2.3 using interrupts, with the high- and low-time intervals determined by the controller's duty-cycle command. P2.3 drives a MOSFET that switches the fan's supply, converting the controller's output into a variable fan speed.</li>
 

@@ -1,46 +1,22 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Page Not Found - Ikram Jeelani</title>
-  <meta name="description" content="The page you're looking for doesn't exist." />
-  <meta name="author" content="Ikram Jeelani" />
-  <meta name="robots" content="noindex, follow" />
-  <!-- Matches SETTINGS.theme's default; branding.js re-syncs it on toggle. -->
-  <meta name="theme-color" content="#fafafa" />
-
-  <script src="data.js"></script>
-  <script>try{var t=localStorage.getItem('theme')||((window.SETTINGS||{}).theme==='light'?'light':null);if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
-  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page not found - Ikram Jeelani</title>
+  <meta name="robots" content="noindex, follow">
+  <meta name="theme-color" content="#111214">
+  <!-- Full /portfolio/ paths on purpose: this page can appear at any address on the site. -->
+  <link rel="icon" type="image/svg+xml" href="/portfolio/favicon.svg">
+  <link rel="stylesheet" href="/portfolio/styles.css">
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
-  <!-- Lets keyboard users bypass the header controls on every visit -->
-  <a class="skip-link" href="#notFound">Skip to content</a>
-
-  <header class="site-header">
-    <a href="index.html" class="brand" data-brand>IJ</a>
-    <nav aria-label="Sections">
-      <a href="index.html">Back to home</a>
-    </nav>
-  </header>
-
-  <main class="project-page" id="notFound">
-    <h1>Page not found</h1>
-    <p class="project-tagline">Sorry, that page doesn't exist. It may have been renamed or removed.</p>
-    <div class="project-links">
-      <a class="btn btn-primary" href="index.html">&larr; Back to home</a>
-    </div>
+  <header class="bar"><a class="who" href="/portfolio/" aria-label="Ikram Jeelani, home">IJ</a></header>
+  <main id="main" class="lost">
+    <h1 class="title">Page not found</h1>
+    <p class="q">That page doesn't exist. It may have been renamed or removed.</p>
+    <div class="acts"><a class="btn" href="/portfolio/">Back to home</a><a class="btn alt" href="/portfolio/#projects">See projects</a></div>
   </main>
-
-  <footer class="site-footer">
-    <p>&copy; <span data-year></span> <span data-name></span>.</p>
-  </footer>
-
-  <script src="branding.js"></script>
 </body>
 </html>
