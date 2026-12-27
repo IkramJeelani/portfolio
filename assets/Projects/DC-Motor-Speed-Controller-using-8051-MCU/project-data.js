@@ -39,7 +39,6 @@ window.PROJECT_DATA["dc-motor-speed-controller-using-8051-mcu"] = {
     ["8", "selectable speeds, 0 to 2400 RPM"],
     ["10 RPM", "live display resolution"],
   ],
-  skills: ["C"],
   tech: ["8051", "PWM", "Closed-Loop Control", "C"],
   links: [
     { label: "Report (PDF, 1.3 MB)", url: "assets/Projects/DC-Motor-Speed-Controller-using-8051-MCU/report.pdf" },

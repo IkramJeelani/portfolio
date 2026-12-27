@@ -15,7 +15,6 @@ window.PROJECT_DATA["stapler-cad-model"] = {
     ["13", "parts modelled and assembled"],
     ["±0.1 mm", "measured by hand"],
   ],
-  skills: ["SOLIDWORKS"],
   tech: ["SOLIDWORKS", "Reverse Engineering"],
   links: [],
   body: `

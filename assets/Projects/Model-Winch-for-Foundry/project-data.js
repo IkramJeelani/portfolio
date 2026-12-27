@@ -19,7 +19,6 @@ window.PROJECT_DATA["model-winch-for-foundry"] = {
     ["AED 73.54", "total cost (budget AED 250)"],
     ["95/100", "project grade"],
   ],
-  skills: ["Fusion 360", "FDM 3D Printing"],
   tech: ["Gear Design", "Shaft Design", "Fusion 360", "Mechanical Design"],
   links: [
     { label: "Concept and gear design (PDF, 1.6 MB)", url: "assets/Projects/Model-Winch-for-Foundry/MMMB215%20Project%20Submission%201.pdf" },

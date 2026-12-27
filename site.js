@@ -4,8 +4,6 @@
   const LABEL = { experience: "Experience", projects: "Projects", skills: "Skills", certifications: "Certifications", education: "Education", contact: "Contact" };
   const list = PROJECT_ORDER.map((id) => window.PROJECT_DATA[id]).filter(Boolean);
   const mail = CONTACTS.find((c) => c.url.startsWith("mailto:")), phone = CONTACTS.find((c) => c.url.startsWith("tel:")), others = CONTACTS.filter((c) => c !== mail && c !== phone);
-  // Skill name -> first project that lists it, so skills link to their proof.
-  const proof = (s) => list.find((p) => (p.skills || []).includes(s));
   const cv = window.RESUME && RESUME.show ? RESUME : null;
   const ext = 'target="_blank" rel="noopener"';
   const arrow = '<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 9H3M8 4 3 9l5 5"/></svg>';
@@ -27,7 +25,7 @@
   const SECTION = {
     experience: () => `<ol class="line-up">${EXPERIENCE.map((e) => line(e, e.company, e.role)).join("")}</ol>`,
     projects: () => `<div class="projs">${list.map(row).join("")}</div>`,
-    skills: () => `<div class="skills">${SKILLS.map((s) => `<div class="card"><h3>${s.category}</h3><ul>${s.items.map((i) => { const p = proof(i); return `<li>${p ? `<a href="project.html?id=${p.id}" title="See ${p.title}">${i}</a>` : i}</li>`; }).join("")}</ul></div>`).join("")}</div>${SKILLS.some((k) => k.items.some(proof)) ? `<p class="note">Underlined skills link to a project that uses them.</p>` : ""}`,
+    skills: () => `<div class="skills">${SKILLS.map((s) => `<div class="card"><h3>${s.category}</h3><ul>${s.items.map((i) => `<li>${i}</li>`).join("")}</ul></div>`).join("")}</div>`,
     certifications: () => { const C = CERTIFICATIONS.filter((c) => !c.course), K = CERTIFICATIONS.filter((c) => c.course); return `<div class="certs">${C.map(cert).join("")}</div>${K.length ? `<h3 class="subh">Courses</h3><div class="courses">${K.map(course).join("")}</div>` : ""}`; },
     education: () => `<ol class="line-up">${EDUCATION.map((e) => line(e, e.school, `${e.degree} <b>${e.major}</b>`)).join("")}</ol>`,
     contact: () => `<div class="contact"><p>Interested in working together or want to know more? Get in touch.</p><ul><li>${svg(ICON.pin, 22)}<span>${PROFILE.location}</span></li><li>${svg(ICON.mail, 22)}<a href="${mail.url}">${mail.url.slice(7)}</a><button class="copy" data-copy="${mail.url.slice(7)}" aria-label="Copy email address"><span aria-live="polite">Copy</span></button></li>${phone ? `<li>${svg(ICON.phone, 22)}<a href="${phone.url}">${phone.text || phone.url.slice(4)}</a></li>` : ""}${others.map((c) => `<li>${svg(ICON.link, 22)}<a href="${c.url}" ${ext}>${c.url.replace(/^https?:\/\/(www\.)?|\/$/g, "")}</a></li>`).join("")}${cv ? `<li>${svg(ICON.file, 22)}<a href="${cv.url}" data-cv aria-haspopup="dialog" ${ext}>Résumé</a></li>` : ""}</ul></div>`,
