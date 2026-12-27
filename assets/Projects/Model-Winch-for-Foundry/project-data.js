@@ -16,7 +16,7 @@ window.PROJECT_DATA["model-winch-for-foundry"] = {
   facts: [
     ["14.5 s", "to lift 1 kg by 120 cm (target 10-20 s)"],
     ["60:1", "gear reduction over 3 stages"],
-    ["2.44", "static factor of safety, output shaft"],
+    ["AED 73.54", "total cost (budget AED 250)"],
     ["95/100", "project grade"],
   ],
   skills: ["Fusion 360", "FDM 3D Printing"],
@@ -52,8 +52,8 @@ window.PROJECT_DATA["model-winch-for-foundry"] = {
   <h3>2.2 Gear specifications</h3>
   <p>All 3 stages use a normal module of 1.5 mm, 20° pressure angle, and 30° helix angle
   (chose helical gears as spur would be too noisy/vibration-prone at the higher-speed stages).
-  Pitch diameter (d), centre distance (a), and addendum (ha) were computed per stage from
-  the tooth counts:</p>
+  For the first design, pitch diameter (d), centre distance (a), and addendum (ha) were computed per stage
+  from the tooth counts:</p>
   <table>
     <thead>
       <tr><th>Stage</th><th>Pinion teeth</th><th>Gear teeth</th><th>Pinion d (mm)</th><th>Gear d (mm)</th><th>Centre distance a (mm)</th></tr>
@@ -68,17 +68,29 @@ window.PROJECT_DATA["model-winch-for-foundry"] = {
   <div class="gallery">
     <figure>
       <img loading="lazy" src="assets/Projects/Model-Winch-for-Foundry/web/stage_1_2D.webp" width="925" height="607" alt="2D sketch of Stage 1 gear pair" >
-      <figcaption>Stage 1</figcaption>
+      <figcaption>Stage 1, first design</figcaption>
     </figure>
     <figure>
       <img loading="lazy" src="assets/Projects/Model-Winch-for-Foundry/web/stage_2_2D.webp" width="911" height="651" alt="2D sketch of Stage 2 gear pair">
-      <figcaption>Stage 2</figcaption>
+      <figcaption>Stage 2, first design</figcaption>
     </figure>
     <figure>
       <img loading="lazy" src="assets/Projects/Model-Winch-for-Foundry/web/stage_3_2D.webp" width="916" height="654" alt="2D sketch of Stage 3 gear pair">
-      <figcaption>Stage 3</figcaption>
+      <figcaption>Stage 3, first design</figcaption>
     </figure>
   </div>
+
+  <h3>2.3 Final gears</h3>
+  <p>The first set was too large for the 200 x 200 mm housing, so we cut the tooth counts and rearranged
+  the layout. The stage ratios, and the 60:1 total, stayed the same. This is the version we built:</p>
+  <table>
+    <thead><tr><th>Stage</th><th>Pinion teeth</th><th>Gear teeth</th><th>Ratio</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>12</td><td>36</td><td>3:1</td></tr>
+      <tr><td>2</td><td>12</td><td>48</td><td>4:1</td></tr>
+      <tr><td>3</td><td>12</td><td>60</td><td>5:1</td></tr>
+    </tbody>
+  </table>
 
   <h2>3. CAD Modelling</h2>
   <p>The full assembly was modelled in Fusion 360, shown in the following views:</p>
@@ -120,8 +132,10 @@ window.PROJECT_DATA["model-winch-for-foundry"] = {
       <tr><td>Shaft 4 (output, critical)</td><td>183.33</td><td>0.109380</td><td>11.63</td><td>19.35</td></tr>
     </tbody>
   </table>
-  <p>The output shaft is critical: static factor of safety n = 2.44 (Von Mises), fatigue factor
-  n<sub>f</sub> = 3.35 (infinite life), and its selected 608 bearing (3.45 kN rated) far exceeds the
+  <p>The output shaft is critical. As designed in aluminium 6063-O, it had a static factor of safety of
+  n = 2.44 (Von Mises) and a fatigue factor of n<sub>f</sub> = 3.35 (infinite life). The shafts were later
+  3D-printed in PLA instead, which is weaker and less stiff, so the printed output shaft needed a stiffening
+  sleeve (see <a href="#assembly">Assembly</a>). Its selected 608 bearing (3.45 kN rated) far exceeds the
   15,000-hour target life.</p>
   <p><em>Full worked calculations are in
   <a href="assets/Projects/Model-Winch-for-Foundry/MMMB215%20Project%20Submission%202.pdf" target="_blank" rel="noopener">Shaft stress and fatigue (PDF)</a>.</em></p>
@@ -166,7 +180,7 @@ window.PROJECT_DATA["model-winch-for-foundry"] = {
     </figure>
   </div>
 
-  <h2>6. Assembly</h2>
+  <h2 id="assembly">6. Assembly</h2>
   <figure>
     <img loading="lazy" src="assets/Projects/Model-Winch-for-Foundry/web/assembly_1.webp" width="505" height="379" alt="Threading a bolt by hand into a hole drilled in a 3D-printed shaft">
     <figcaption>Threading a bolt into the shaft. It cuts its own thread, no tapping needed.</figcaption>
@@ -191,7 +205,7 @@ window.PROJECT_DATA["model-winch-for-foundry"] = {
 
   <h2>7. Bill of Materials</h2>
   <p>Several parts were revised after the first version (v1), notably switching the shafts from
-  aluminium to 3D-printed PLA. Final cost came in well under the AED 250 budget:</p>
+  aluminium to 3D-printed PLA. Final cost was AED 73.54 out of a budget of AED 250:</p>
   <img class="full" loading="lazy" src="assets/Projects/Model-Winch-for-Foundry/web/BOM.webp" width="1194" height="824" alt="Finalised Bill of Materials table from Project Submission 3, listing every part, material, version, quantity, and cost">
 
   <h2>8. Results</h2>

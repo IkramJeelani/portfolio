@@ -8,7 +8,7 @@ its text stays readable in the pop-up.
 
 Drop a new credential PDF into assets/Certifications/ and this generates
 its matching preview automatically; you still need to add its entry (name,
-issuer, date, hasPdf/url/preview paths) to CERTIFICATIONS in data.js by
+issuer, date, url/preview paths) to CERTIFICATIONS in data.js by
 hand — this script only handles the image, since the rest can't be
 inferred from the PDF alone.
 
@@ -29,7 +29,8 @@ PREVIEW_DIR = CERT_DIR / "previews"
 LONG_EDGE = 1200
 RESUME_PDF = ROOT / "assets" / "Resume.pdf"
 RESUME_PREVIEW = ROOT / "assets" / "Resume-preview.jpg"
-RESUME_LONG_EDGE = 2400
+RESUME_LONG_EDGE = 2200
+RESUME_QUALITY = 60
 
 try:
     import pymupdf
@@ -37,13 +38,13 @@ except ImportError:
     sys.exit("generate-cert-previews: PyMuPDF is required (`pip install pymupdf`)")
 
 
-def render_preview(pdf_path, out_path, long_edge=LONG_EDGE):
+def render_preview(pdf_path, out_path, long_edge=LONG_EDGE, quality=95):
     doc = pymupdf.open(pdf_path)
     page = doc[0]
     rect = page.rect
     scale = long_edge / max(rect.width, rect.height)
     pix = page.get_pixmap(matrix=pymupdf.Matrix(scale, scale))
-    pix.save(out_path)
+    pix.save(out_path, jpg_quality=quality)
     doc.close()
 
 
@@ -56,7 +57,7 @@ def main():
         RESUME_PREVIEW.exists()
         and RESUME_PREVIEW.stat().st_mtime >= RESUME_PDF.stat().st_mtime
     ):
-        render_preview(RESUME_PDF, RESUME_PREVIEW, RESUME_LONG_EDGE)
+        render_preview(RESUME_PDF, RESUME_PREVIEW, RESUME_LONG_EDGE, RESUME_QUALITY)
         print(f"generate-cert-previews: wrote {RESUME_PREVIEW.relative_to(ROOT)}")
 
     written = []
@@ -74,7 +75,7 @@ def main():
         )
         print(
             "generate-cert-previews: remember to add/update the matching entry "
-            "(name, issuer, date, hasPdf, url, preview) in CERTIFICATIONS in data.js"
+            "(name, issuer, date, url, preview) in CERTIFICATIONS in data.js"
         )
     else:
         print("generate-cert-previews: already up to date")

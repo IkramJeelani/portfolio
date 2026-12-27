@@ -143,7 +143,7 @@ window.PROJECT_DATA["stapler-cad-model"] = {
 
   <details class="more">
     <summary>Show 47 more views of the parts</summary>
-  <h4>Top cover</h4>
+  <h3>Top cover</h3>
   <div class="gallery cols-3">
     <figure>
       <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_1/web/front.webp" width="878" height="769" alt="Top cover, front view">
@@ -166,7 +166,7 @@ window.PROJECT_DATA["stapler-cad-model"] = {
       <figcaption>Section view</figcaption>
     </figure>
   </div>
-  <h4>Base</h4>
+  <h3>Base</h3>
   <div class="gallery cols-3">
     <figure>
       <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_2/web/front.webp" width="1161" height="863" alt="Base, front view">
@@ -189,7 +189,7 @@ window.PROJECT_DATA["stapler-cad-model"] = {
       <figcaption>Section view</figcaption>
     </figure>
   </div>
-  <h4>Upper channel</h4>
+  <h3>Upper channel</h3>
   <div class="gallery cols-3">
     <figure>
       <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_3/web/front.webp" width="789" height="1076" alt="Upper channel, front view">
@@ -212,7 +212,7 @@ window.PROJECT_DATA["stapler-cad-model"] = {
       <figcaption>Section view</figcaption>
     </figure>
   </div>
-  <h4>Staple magazine</h4>
+  <h3>Staple magazine</h3>
   <div class="gallery cols-3">
     <figure>
       <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_4/web/front.webp" width="916" height="765" alt="Staple magazine, front view">
@@ -235,7 +235,7 @@ window.PROJECT_DATA["stapler-cad-model"] = {
       <figcaption>Section view</figcaption>
     </figure>
   </div>
-  <h4>Bottom plate</h4>
+  <h3>Bottom plate</h3>
   <div class="gallery cols-3">
     <figure>
       <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_5/web/front.webp" width="1176" height="281" alt="Bottom plate, front view">
@@ -258,7 +258,7 @@ window.PROJECT_DATA["stapler-cad-model"] = {
       <figcaption>Section view</figcaption>
     </figure>
   </div>
-  <h4>Anvil plate</h4>
+  <h3>Anvil plate</h3>
   <div class="gallery cols-3">
     <figure>
       <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_6/web/front.webp" width="1109" height="96" alt="Anvil plate, front view">
@@ -281,7 +281,7 @@ window.PROJECT_DATA["stapler-cad-model"] = {
       <figcaption>Section view</figcaption>
     </figure>
   </div>
-  <h4>Staple pusher</h4>
+  <h3>Staple pusher</h3>
   <div class="gallery cols-3">
     <figure>
       <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_7/web/front.webp" width="816" height="466" alt="Staple pusher, front view">
@@ -304,7 +304,7 @@ window.PROJECT_DATA["stapler-cad-model"] = {
       <figcaption>Section view</figcaption>
     </figure>
   </div>
-  <h4>Hinge pin</h4>
+  <h3>Hinge pin</h3>
   <div class="gallery cols-3">
     <figure>
       <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_8/web/front.webp" width="133" height="545" alt="Hinge pin, front view">
@@ -315,7 +315,7 @@ window.PROJECT_DATA["stapler-cad-model"] = {
       <figcaption>Top view</figcaption>
     </figure>
   </div>
-  <h4>Pusher rod</h4>
+  <h3>Pusher rod</h3>
   <div class="gallery cols-3">
     <figure>
       <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_9/web/front.webp" width="645" height="645" alt="Pusher rod, front view">
@@ -326,7 +326,7 @@ window.PROJECT_DATA["stapler-cad-model"] = {
       <figcaption>Top view</figcaption>
     </figure>
   </div>
-  <h4>Shaped pin</h4>
+  <h3>Shaped pin</h3>
   <div class="gallery cols-3">
     <figure>
       <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_10/web/front.webp" width="324" height="905" alt="Shaped pin, front view">
@@ -337,7 +337,7 @@ window.PROJECT_DATA["stapler-cad-model"] = {
       <figcaption>Top view</figcaption>
     </figure>
   </div>
-  <h4>Driver blade</h4>
+  <h3>Driver blade</h3>
   <div class="gallery cols-3">
     <figure>
       <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_11/web/front.webp" width="854" height="908" alt="Driver blade, front view">
@@ -348,7 +348,7 @@ window.PROJECT_DATA["stapler-cad-model"] = {
       <figcaption>Top view</figcaption>
     </figure>
   </div>
-  <h4>Anvil pin</h4>
+  <h3>Anvil pin</h3>
   <div class="gallery cols-3">
     <figure>
       <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_12/web/top.webp" width="972" height="382" alt="Anvil pin, top view">
@@ -359,7 +359,7 @@ window.PROJECT_DATA["stapler-cad-model"] = {
       <figcaption>Section view</figcaption>
     </figure>
   </div>
-  <h4>Anvil button</h4>
+  <h3>Anvil button</h3>
   <div class="gallery cols-3">
     <figure>
       <img loading="lazy" src="assets/Projects/Stapler-CAD-Model/Part_13/web/front.webp" width="645" height="642" alt="Anvil button, front view">

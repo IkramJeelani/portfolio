@@ -36,7 +36,7 @@ window.PROJECT_DATA["dc-motor-speed-controller-using-8051-mcu"] = {
   role: "3-person team",
   facts: [
     ["60 RPM", "largest error in the three tests shown"],
-    ["8", "selectable speeds, 0-2400 RPM"],
+    ["8", "selectable speeds, 0 to 2400 RPM"],
     ["10 RPM", "live display resolution"],
   ],
   skills: ["C"],
@@ -48,7 +48,7 @@ window.PROJECT_DATA["dc-motor-speed-controller-using-8051-mcu"] = {
   body: `
   <h2>1. Introduction</h2>
   <p>A closed-loop speed controller for a DC motor/fan using an 8051 development board. A 3-bit DIP switch
-  selects one of 8 desired speeds (0-2400 RPM). The controller measures the fan's actual
+  selects one of 8 desired speeds (0 to 2400 RPM). The controller measures the fan's actual
   speed from its tachometer output and adjusts a PWM signal driving a MOSFET so the fan
   converges toward the selected desired speed. The measured RPM is displayed on a multiplexed 3-digit seven-segment display
   with 10 RPM resolution. Built as a
@@ -64,7 +64,7 @@ window.PROJECT_DATA["dc-motor-speed-controller-using-8051-mcu"] = {
   </figure>
 
   <ul>
-    <li><strong>Speed selection:</strong> The DIP switch (P1.0-P1.2, active-low) indexes a lookup table mapping 8 input levels to desired speeds from 0-2400 RPM.</li>
+    <li><strong>Speed selection:</strong> The DIP switch (P1.0 to P1.2, active-low) indexes a lookup table mapping 8 input levels to desired speeds from 0-2400 RPM.</li>
   </ul>
 
   <table>
@@ -95,12 +95,12 @@ window.PROJECT_DATA["dc-motor-speed-controller-using-8051-mcu"] = {
 
   <h2>3. Results</h2>
 
-  <p>The controller tracked all DIP-selected setpoints with a small, repeatable
-  steady-state error. The remaining error was primarily due to variation in the
-  tachometer measurement and the use of a proportional-only controller. Without
-  an integral term, the controller cannot fully eliminate steady-state error.
-  The limited duty change size also helps reduce overshoot and oscillation during
-  speed adjustments.</p>
+  <p>The fan settled within 60 RPM of the target at the three setpoints shown below. The remaining
+  error is mainly the &plusmn;100 RPM deadband: inside it the duty cycle stops changing, so the speed is left
+  where it is. A finer correction step would bring it closer. The limited duty change size also helps
+  reduce overshoot and oscillation during speed adjustments.</p>
+  <p>The first photo is captioned "Input: 100" in the report. That is a typo: the switch in the photo is set
+  to 011, which matches the 1440 RPM target.</p>
 
   <div class="gallery">
     <figure>

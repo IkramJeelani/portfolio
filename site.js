@@ -13,7 +13,7 @@
   const svg = (d, w = 20) => `<svg width="${w}" height="${w}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
   const ICON = { pin: '<path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/>', mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.500 7 8.500 6 8.500-6"/>', phone: '<path d="M6 3.500h3l1.800 4.500-2.200 1.600a12 12 0 0 0 5.800 5.800l1.600-2.200 4.500 1.800v3a2 2 0 0 1-2.200 2A16.500 16.500 0 0 1 4 5.700a2 2 0 0 1 2-2.200z"/>', file: '<path d="M6 3h8l4.500 4.500V21H6z"/><path d="M14 3v5h4.500M9 13h6M9 17h6"/>', link: '<path d="M10 14a4 4 0 0 0 6 .4l3-3a4 4 0 0 0-5.700-5.700L12 7"/><path d="M14 10a4 4 0 0 0-6-.4l-3 3a4 4 0 0 0 5.700 5.700L12 17"/>', sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M18.700 5.300l-1.400 1.400M6.700 17.300l-1.400 1.400"/>', moon: '<path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/>' };
   const nav = (base) => SECTIONS.map((k) => `<a href="${base}#${k}">${LABEL[k]}</a>`).join("");
-  const bar = (base) => `<header class="bar"><a class="who" href="${base || "#top"}" aria-label="${PROFILE.initials}, ${PROFILE.name}, home">${PROFILE.initials}</a><nav id="barnav" aria-label="Sections">${nav(base)}</nav><button class="theme" aria-label="Switch between light and dark"><span class="sun">${svg(ICON.sun)}</span><span class="moon">${svg(ICON.moon)}</span></button><button class="menu" aria-expanded="false" aria-controls="barnav">Menu</button></header>`;
+  const bar = (base) => `<header class="bar"><a class="who" href="${base || "#top"}" aria-label="${PROFILE.initials}, ${PROFILE.name}, home">${PROFILE.initials}</a><button class="menu" aria-expanded="false" aria-controls="barnav">Menu</button><nav id="barnav" aria-label="Sections">${nav(base)}</nav><button class="theme" aria-label="Switch between light and dark"><span class="sun">${svg(ICON.sun)}</span><span class="moon">${svg(ICON.moon)}</span></button></header>`;
   const acts = `<div class="acts"><a class="btn alt" href="${mail.url}">Email me</a>${cv ? `<a class="btn alt" href="${cv.url}" data-cv aria-haspopup="dialog" ${ext}>Résumé</a>` : ""}${others.filter((c) => !c.contactOnly).map((c) => `<a class="btn alt" href="${c.url}" ${ext}>${c.label}</a>`).join("")}</div>`;
   const tags = (t) => `<ul class="tags">${t.map((x) => `<li>${x}</li>`).join("")}</ul>`;
   const row = (p) => `<a class="card proj" href="project.html?id=${p.id}"><img src="${p.thumb || p.image}" alt="" width="800" height="560"><div><h3>${p.title}</h3><p class="date">${p.date || ""}</p>${p.summary ? `<p class="sum">${p.summary}</p>` : ""}${tags(p.tech)}</div></a>`;
@@ -27,14 +27,14 @@
   const SECTION = {
     experience: () => `<ol class="line-up">${EXPERIENCE.map((e) => line(e, e.company, e.role)).join("")}</ol>`,
     projects: () => `<div class="projs">${list.map(row).join("")}</div>`,
-    skills: () => `<div class="skills">${SKILLS.map((s) => `<div class="card"><h3>${s.category}</h3><ul>${s.items.map((i) => { const p = proof(i); return `<li>${p ? `<a href="project.html?id=${p.id}" title="See ${p.title}">${i}</a>` : i}</li>`; }).join("")}</ul></div>`).join("")}</div>`,
+    skills: () => `<div class="skills">${SKILLS.map((s) => `<div class="card"><h3>${s.category}</h3><ul>${s.items.map((i) => { const p = proof(i); return `<li>${p ? `<a href="project.html?id=${p.id}" title="See ${p.title}">${i}</a>` : i}</li>`; }).join("")}</ul></div>`).join("")}</div>${SKILLS.some((k) => k.items.some(proof)) ? `<p class="note">Underlined skills link to a project that uses them.</p>` : ""}`,
     certifications: () => { const C = CERTIFICATIONS.filter((c) => !c.course), K = CERTIFICATIONS.filter((c) => c.course); return `<div class="certs">${C.map(cert).join("")}</div>${K.length ? `<h3 class="subh">Courses</h3><div class="courses">${K.map(course).join("")}</div>` : ""}`; },
     education: () => `<ol class="line-up">${EDUCATION.map((e) => line(e, e.school, `${e.degree} <b>${e.major}</b>`)).join("")}</ol>`,
     contact: () => `<div class="contact"><p>Interested in working together or want to know more? Get in touch.</p><ul><li>${svg(ICON.pin, 22)}<span>${PROFILE.location}</span></li><li>${svg(ICON.mail, 22)}<a href="${mail.url}">${mail.url.slice(7)}</a></li>${phone ? `<li>${svg(ICON.phone, 22)}<a href="${phone.url}">${phone.text || phone.url.slice(4)}</a></li>` : ""}${others.map((c) => `<li>${svg(ICON.link, 22)}<a href="${c.url}" ${ext}>${c.url.replace(/^https?:\/\/(www\.)?|\/$/g, "")}</a></li>`).join("")}${cv ? `<li>${svg(ICON.file, 22)}<a href="${cv.url}" data-cv aria-haspopup="dialog" ${ext}>Résumé</a></li>` : ""}</ul></div>`,
   };
 
   // One pop-up for certificates, the résumé and enlarged project pictures.
-  const dialog = `<dialog aria-labelledby="ct"><header><h2 id="ct"></h2><div><a class="lk" href="#ct" ${ext}></a><button class="x" aria-label="Close">${svg('<path d="M5 5l14 14M19 5 5 19"/>')}</button></div></header><p class="hint"></p><img alt=""></dialog>`;
+  const dialog = `<dialog aria-labelledby="ct"><header><h2 id="ct"></h2><div><a class="lk" href="#ct" ${ext}></a><button class="x" aria-label="Close">${svg('<path d="M5 5l14 14M19 5 5 19"/>')}</button></div></header><p class="hint"></p><div class="pan"><img alt=""></div></dialog>`;
 
   function home() {
     document.title = `${PROFILE.name} - Portfolio`;
@@ -51,7 +51,7 @@
     if (!p) return lost("Project", "See all projects");
     document.title = `${p.title} - ${PROFILE.name}`;
     meta(p);
-    return `${bar("index.html")}<main id="main" class="pp"><nav class="toc" aria-label="On this page"></nav><article><a class="back" href="index.html#projects">${arrow}Back to projects</a><h1 class="title">${p.title}</h1><p class="date">${p.date}${p.role ? `<span class="as">${p.role.replace(/\d+-person team/, "<span class=\"nw\">$&</span>")}</span>` : ""}</p>${tags(p.tech)}${(p.facts || []).length ? `<dl class="facts">${p.facts.map(([v, l]) => `<div><dt>${l}</dt><dd>${v}</dd></div>`).join("")}</dl>` : ""}${p.links.length ? `<div class="acts">${p.links.map((l) => `<a class="btn alt" href="${l.url}" ${ext}>${l.label}</a>`).join("")}</div>` : ""}<img class="hero" src="${p.hero || p.image}" alt="${p.title}" width="1600" height="1000" fetchpriority="high"><details class="toc"><summary>On this page</summary><nav></nav></details><div class="body">${p.body}</div><div class="end"><a class="back" href="index.html#projects">${arrow}Back to projects</a><a class="btn alt" href="${mail.url}">Email me</a></div>${foot}</article></main>${dialog}`;
+    return `${bar("index.html")}<main id="main" class="pp"><nav class="toc" aria-label="On this page"></nav><article><a class="back" href="index.html#projects">${arrow}Back to projects</a><h1 class="title">${p.title}</h1><p class="date">${p.date}${p.role ? `<span class="as">${p.role.replace(/\d+-person team/, "<span class=\"nw\">$&</span>")}</span>` : ""}</p>${tags(p.tech)}${(p.facts || []).length ? `<dl class="facts">${p.facts.map(([v, l]) => `<div><dt>${l}</dt><dd>${v}</dd></div>`).join("")}</dl>` : ""}${p.links.length ? `<div class="acts">${p.links.map((l) => `<a class="btn alt" href="${l.url}" ${ext}>${l.label}</a>`).join("")}</div>` : ""}<img class="hero" src="${p.hero || p.image}" alt="${p.title}" width="1600" height="1000" fetchpriority="high"><details class="toc"><summary>On this page</summary><nav></nav></details><div class="body">${p.body}</div><div class="end"><a class="back" href="index.html#projects">${arrow}Back to projects</a><div class="acts"><a class="btn alt" href="${mail.url}">Email me</a>${cv ? `<a class="btn alt" href="${cv.url}" data-cv aria-haspopup="dialog">Résumé</a>` : ""}</div></div>${foot}</article></main>${dialog}`;
   }
 
   // Browser toolbar colour on phones follows the theme.
@@ -75,7 +75,7 @@
   let spy;
   function toc() {
     let html = "", n = 0, open = false;
-    $$(".body h2,.body h3").forEach((h) => {
+    $$(".body>h2,.body>h3").forEach((h) => {
       h.id = h.id || "s" + ++n;
       const a = `<a href="#${h.id}">${h.textContent}</a>`;
       if (h.tagName === "H2") { html += (open ? "</div></div>" : "") + `<div>${a}<div class="sub">`; open = true; } else html += a;
@@ -91,7 +91,7 @@
       if (w && h && !i.classList.contains("full") && !i.closest(".gallery")) b.style.width = `min(100%, ${Math.round(Math.min(w, (640 * w) / h))}px)`;
       i.replaceWith(b); b.append(i);
     });
-    $$(".body table").forEach((t) => { const w = document.createElement("div"); w.className = "scroll"; w.tabIndex = 0; t.replaceWith(w); w.append(t); });
+    $$(".body table").forEach((t) => { const w = document.createElement("div"); w.className = "scroll"; t.replaceWith(w); w.append(t); });
   }
 
   function mark() {
@@ -119,7 +119,11 @@
     m.onclick = () => set(!b.classList.contains("open"));
     document.onclick = (e) => { if (b.classList.contains("open") && !b.contains(e.target)) set(false); };
     $("#barnav").onclick = () => set(false);
-    b.onkeydown = (e) => { if (e.key === "Escape") { set(false); m.focus(); } };
+    document.onkeydown = (e) => { if (e.key === "Escape" && b.classList.contains("open")) { set(false); m.focus(); } };
+    // Tabbing past the last link closes the menu, so it never covers what has focus.
+    b.addEventListener("focusout", (e) => { if (e.relatedTarget && !b.contains(e.relatedTarget)) set(false); });
+    // A table that doesn't fit can be reached and scrolled with the keyboard.
+    $$(".scroll").forEach((w) => { if (w.scrollWidth > w.clientWidth + 1) { w.tabIndex = 0; w.setAttribute("role", "region"); w.setAttribute("aria-label", "Table, scrolls sideways"); } });
     const root = document.documentElement;
     $(".theme").onclick = () => { root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark"; tint(); try { localStorage.setItem("theme", root.dataset.theme); } catch (e) {} };
     const d = $("dialog");
@@ -128,18 +132,21 @@
       // w and h reserve the picture's space, so the pop-up doesn't jump while it loads.
       const open = ({ name, url, link, src, alt, w, h, page, max }) => {
         $("h2", d).textContent = name; lk.href = url; lk.textContent = link;
-        d.classList.toggle("page", !!page); hint.textContent = page ? "Tap the page to open the readable PDF." : "";
+        d.classList.toggle("page", !!page); // On phones a wide drawing opens bigger than the screen and scrolls sideways.
+        const pan = $(".pan", d), wide = !page && max && innerWidth < 700 && w > h * 1.15 && w > innerWidth;
+        pan.scrollLeft = 0; pan.tabIndex = wide ? 0 : -1;
+        hint.textContent = page ? "Tap the page to open the readable PDF." : wide ? "Swipe sideways to see it all." : "";
         img.removeAttribute("src"); d.classList.add("wait");
         img.onload = img.onerror = () => d.classList.remove("wait");
         img.style.aspectRatio = `${w} / ${h}`;
-        img.style.width = page ? "" : `min(calc(100% - 2 * var(--edge)), calc((100dvh - 130px) * ${(w / h).toFixed(4)})${max ? `, ${max}px` : ""})`;
+        img.style.width = page ? "" : wide ? `${Math.min(w, Math.round(innerWidth * 2.2))}px` : `min(calc(100% - 2 * var(--edge)), calc((100dvh - 130px) * ${(w / h).toFixed(4)})${max ? `, ${max}px` : ""})`;
         img.alt = alt; img.src = src;
         img.onclick = page ? () => { if (innerWidth < 700) lk.click(); } : null;
         d.showModal(); d.scrollTop = 0;
       };
       $$("[data-cert]").forEach((el) => (el.onclick = () => { const c = CERTIFICATIONS[el.dataset.cert], tall = c.focus; open({ name: c.name, url: encodeURI(c.url), link: "Open PDF", src: c.preview, alt: `Certificate: ${c.name}`, w: tall ? 848 : 1200, h: tall ? 1200 : 848 }); }));
       // Résumé: same pop-up. Ctrl/Cmd/Shift-click still opens the PDF directly.
-      $$("[data-cv]").forEach((el) => (el.onclick = (e) => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); open({ name: cv.label, url: cv.url, link: "Open PDF", src: cv.preview, alt: `${PROFILE.name}'s résumé. Use Open PDF for a readable text version.`, w: 1855, h: 2400, page: true }); }));
+      $$("[data-cv]").forEach((el) => (el.onclick = (e) => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); open({ name: cv.label, url: cv.url, link: "Open PDF", src: cv.preview, alt: `${PROFILE.name}'s résumé. Use Open PDF for a readable text version.`, w: 1700, h: 2200, page: true }); }));
       $$(".zoom").forEach((b) => (b.onclick = () => { const i = $("img", b), f = b.closest("figure"), c = f && $("figcaption", f), src = i.getAttribute("src"), w = +i.getAttribute("width"), h = +i.getAttribute("height"); open({ name: c && c.innerText.length < 60 ? c.innerText.replace(/\n/g, ", ") : i.alt, url: src, link: "Full size", src, alt: i.alt, w, h, max: w * 2 }); }));
       $(".x", d).onclick = () => d.close();
       d.onclick = (e) => { if (e.target === d) d.close(); };
@@ -150,6 +157,8 @@
   addEventListener("resize", mark);
   window.Site = { show };
   tint();
+  // Pages restored by the Back button pick up a theme changed since.
+  addEventListener("pageshow", (e) => { if (e.persisted) { try { document.documentElement.dataset.theme = localStorage.getItem("theme") || SETTINGS.theme; } catch (x) {} tint(); } });
   if (!window.PREVIEW) {
     show(document.body.dataset.page, new URLSearchParams(location.search).get("id"));
     if (location.hash) { const go = () => { const t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView({ behavior: "instant" }); }; go(); addEventListener("load", go); }
